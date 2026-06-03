@@ -1,0 +1,2134 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Petualangan Garuda Cilik - Belajar Pancasila Interaktif Anak SD</title>
+    <!-- Tailwind CSS untuk tata letak modern -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts untuk tampilan bersahabat dan ceria -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Quicksand:wght@500;600;700;800&display=swap">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Canvas Confetti untuk animasi selebrasi kelulusan -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <!-- html2pdf.js untuk mengunduh Piagam Penghargaan PDF -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    
+    <style>
+        body {
+            font-family: 'Quicksand', sans-serif;
+        }
+        .title-font {
+            font-family: 'Fredoka One', cursive;
+        }
+        .bouncy-animation {
+            animation: bounce 2.5s infinite;
+        }
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-12px); }
+        }
+        .pulse-light {
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f0fdf4; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #86efac; 
+            border-radius: 9999px;
+        }
+        .glow-gold {
+            box-shadow: 0 0 15px rgba(245, 158, 11, 0.6);
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-b from-sky-100 via-emerald-50 to-amber-50 min-h-screen text-slate-800 flex flex-col justify-between overflow-x-hidden select-none">
+
+    <!-- TOAST NOTIFICATION UNTUK SISWA SD -->
+    <div id="gameToast" class="fixed top-5 left-1/2 -translate-x-1/2 z-50 transform -translate-y-20 opacity-0 transition-all duration-500 max-w-sm w-[90%] bg-white border-4 border-amber-400 rounded-3xl p-4 shadow-2xl flex items-center gap-3">
+        <div class="bg-amber-100 text-amber-600 p-2 rounded-2xl text-xl flex items-center justify-center">
+            <i class="fa-solid fa-star animate-spin"></i>
+        </div>
+        <p id="toastText" class="text-xs font-extrabold text-slate-700"></p>
+    </div>
+
+    <!-- MAIN GAME CONTAINER -->
+    <main class="flex-grow flex items-center justify-center p-4 w-full">
+        
+        <!-- ==================== STAGE 0: ENTER IDENTITAS & BIODATA SCREEN ==================== -->
+        <section id="stage-welcome" class="w-full max-w-lg bg-white border-4 border-emerald-400 rounded-[36px] shadow-2xl p-6 sm:p-8 text-center space-y-6 relative overflow-hidden">
+            <div class="absolute -top-12 -left-12 w-28 h-28 bg-yellow-200 rounded-full opacity-50 blur-lg"></div>
+            <div class="absolute -bottom-12 -right-12 w-28 h-28 bg-sky-200 rounded-full opacity-50 blur-lg"></div>
+            
+            <div class="flex justify-center gap-4 items-center">
+                <!-- Autentik Garuda Pancasila Mini-Logo (Menggunakan Vector SVG Presisi) -->
+                <div id="logoGarudaPancasilaWelcome" class="w-16 h-16 bg-slate-50 p-1.5 rounded-2xl border border-slate-200 shadow-sm flex items-center justify-center" title="Lambang Resmi Garuda Pancasila">
+                    <!-- Dinonaktifkan pemanggilan gambar luar, diganti inline vector -->
+                </div>
+                <!-- Mini Connective text -->
+                <div class="text-slate-400 text-xl"><i class="fa-solid fa-link animate-pulse"></i></div>
+                <!-- Mascot -->
+                <div class="w-16 h-16 bg-gradient-to-tr from-amber-400 to-yellow-300 rounded-full flex items-center justify-center shadow-lg relative border-2 border-white bouncy-animation" id="welcomeMascotContainer">
+                    <!-- Dinamis Diisi Mascot Bayi Garuda -->
+                </div>
+            </div>
+
+            <div class="space-y-1">
+                <h1 class="title-font text-2xl sm:text-3xl text-emerald-600 tracking-wide leading-none">GARUDA CILIK</h1>
+                <p class="text-[10px] text-slate-500 font-extrabold tracking-wider">IDENTITAS PETUALANG PANCASILA</p>
+            </div>
+
+            <!-- Biodata Form -->
+            <div class="space-y-4 text-left">
+                <!-- Foto Profile Uploader with Avatar Preview -->
+                <div class="flex flex-col items-center gap-2 bg-emerald-50/50 p-3 rounded-2xl border-2 border-dashed border-emerald-200">
+                    <span class="text-xs font-extrabold text-slate-600"><i class="fa-solid fa-camera mr-1"></i> Foto Profil Kerenmu:</span>
+                    <div class="relative w-16 h-16 bg-white border-2 border-emerald-300 rounded-full overflow-hidden shadow-inner flex items-center justify-center">
+                        <img id="avatarPreview" src="" class="w-full h-full object-cover hidden" alt="Preview">
+                        <i id="avatarPlaceholder" class="fa-solid fa-user-astronaut text-3xl text-emerald-300"></i>
+                    </div>
+                    <label class="cursor-pointer bg-emerald-500 hover:bg-emerald-600 text-white text-[10px] font-extrabold px-3 py-1.5 rounded-xl transition-all shadow border-b-2 border-emerald-700 active:border-0">
+                        Pilih Foto
+                        <input type="file" id="kidPhoto" accept="image/*" class="hidden" onchange="previewKidPhoto(this)">
+                    </label>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                    <div class="space-y-1">
+                        <label for="playerName" class="block font-extrabold text-slate-600"><i class="fa-solid fa-user mr-1 text-emerald-500"></i> Nama Lengkap:</label>
+                        <input type="text" id="playerName" maxlength="20" placeholder="Contoh: Budi Pratama" class="w-full p-2.5 font-bold rounded-xl border-2 border-slate-200 focus:border-emerald-400 focus:outline-none bg-slate-50 text-slate-700">
+                    </div>
+                    <div class="space-y-1">
+                        <label for="playerClass" class="block font-extrabold text-slate-600"><i class="fa-solid fa-layer-group mr-1 text-emerald-500"></i> Kelas:</label>
+                        <select id="playerClass" class="w-full p-2.5 font-bold rounded-xl border-2 border-slate-200 focus:border-emerald-400 focus:outline-none bg-slate-50 text-slate-700">
+                            <option value="">-- Pilih Kelas --</option>
+                            <option value="Kelas 1">Kelas 1 SD</option>
+                            <option value="Kelas 2">Kelas 2 SD</option>
+                            <option value="Kelas 3">Kelas 3 SD</option>
+                            <option value="Kelas 4">Kelas 4 SD</option>
+                            <option value="Kelas 5">Kelas 5 SD</option>
+                            <option value="Kelas 6">Kelas 6 SD</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="space-y-1 text-xs">
+                    <label for="playerSchool" class="block font-extrabold text-slate-600"><i class="fa-solid fa-school mr-1 text-emerald-500"></i> Asal Sekolah:</label>
+                    <input type="text" id="playerSchool" placeholder="Contoh: SD Negeri 1 Cibiru" class="w-full p-2.5 font-bold rounded-xl border-2 border-slate-200 focus:border-emerald-400 focus:outline-none bg-slate-50 text-slate-700">
+                </div>
+                
+                <button onclick="submitName()" class="w-full py-3 bg-gradient-to-r from-amber-500 to-yellow-400 hover:from-amber-600 hover:to-yellow-500 text-white font-extrabold rounded-2xl text-sm tracking-wider shadow-lg hover:shadow-xl transition-all border-b-4 border-amber-700 active:border-b-0 active:translate-y-1 transform hover:scale-[1.01] flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-gamepad text-base"></i> Masuk Dunia Petualangan!
+                </button>
+            </div>
+            
+            <p class="text-[9px] text-slate-400 font-semibold"><i class="fa-solid fa-graduation-cap"></i> Media Pembelajaran Pendidikan Kewarganegaraan Sekolah Dasar</p>
+        </section>
+
+        <!-- ==================== STAGE 1: ADVENTURE MAP / LOBBY ==================== -->
+        <section id="stage-lobby" class="w-full max-w-5xl bg-white border-4 border-emerald-400 rounded-[36px] shadow-2xl p-6 sm:p-8 space-y-8 hidden relative animate-fadeIn">
+            <!-- Header Panel -->
+            <div class="flex flex-col sm:flex-row justify-between items-center gap-4 bg-gradient-to-r from-emerald-50 to-sky-50 p-4 rounded-3xl border-2 border-emerald-200">
+                <div class="flex items-center gap-3">
+                    <div id="lobbyAvatarBox" class="w-14 h-14 bg-emerald-500 text-white rounded-2xl overflow-hidden flex items-center justify-center text-2xl shadow-inner border-2 border-white">
+                        <i class="fa-solid fa-user-ninja"></i>
+                    </div>
+                    <div>
+                        <p class="text-[10px] text-slate-400 font-extrabold leading-none">PENGEMBARA CILIK</p>
+                        <h2 id="lobbyPlayerName" class="title-font text-base text-emerald-700 leading-tight">Petualang Hebat</h2>
+                        <div class="flex flex-wrap gap-1.5 mt-1">
+                            <span id="lobbySchoolLabel" class="bg-emerald-100 text-emerald-800 text-[9px] font-bold px-2 py-0.5 rounded-full"></span>
+                            <span id="lobbyClassLabel" class="bg-sky-100 text-sky-800 text-[9px] font-bold px-2 py-0.5 rounded-full"></span>
+                        </div>
+                    </div>
+                </div>
+                <!-- Growth & Status Indicators -->
+                <div class="flex items-center gap-2 flex-wrap justify-center">
+                    <div class="flex items-center gap-2 bg-amber-100 border border-amber-300 px-3 py-1 rounded-2xl">
+                        <div id="lobbyMascotMini" class="w-8 h-8"></div>
+                        <span id="lobbyGrowthText" class="text-[10px] font-extrabold text-amber-950">Evolusi: Telur</span>
+                    </div>
+                    <span id="starCounter" class="bg-yellow-400 text-amber-950 text-[11px] font-extrabold px-3 py-2 rounded-full inline-flex items-center gap-1 shadow-sm">
+                        <i class="fa-solid fa-star"></i> 0 Bintang
+                    </span>
+                    <button onclick="toggleAudio()" id="soundBtn" class="bg-sky-100 hover:bg-sky-200 text-sky-800 w-10 h-10 rounded-xl flex items-center justify-center transition-all border-2 border-sky-300">
+                        <i class="fa-solid fa-volume-high"></i>
+                    </button>
+                    <button onclick="resetGame()" class="bg-rose-50 hover:bg-rose-100 text-rose-800 text-xs font-extrabold px-3 py-1 w-10 h-10 rounded-xl flex items-center justify-center transition-all border-2 border-rose-200" title="Reset Data">
+                        <i class="fa-solid fa-rotate-left"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Quick Link to Literacy Library -->
+            <div class="bg-gradient-to-r from-sky-400 to-indigo-500 rounded-3xl p-5 text-white flex flex-col md:flex-row justify-between items-center gap-4 shadow-lg">
+                <div class="flex items-center gap-3">
+                    <!-- Official Logo Badge on Library link (Vector inline) -->
+                    <div id="logoGarudaPancasilaLib" class="w-12 h-12 bg-white/20 p-1.5 rounded-2xl flex items-center justify-center">
+                        <!-- Diisi vector resmi -->
+                    </div>
+                    <div class="text-left">
+                        <h4 class="title-font text-base">Perpustakaan Pintar Kewarganegaraan</h4>
+                        <p class="text-xs opacity-90 font-semibold">Pelajari Sejarah, Arti Pancasila, & Bhinneka Tunggal Ika dengan seru!</p>
+                    </div>
+                </div>
+                <button onclick="enterStage('literasi')" class="bg-white hover:bg-sky-50 text-indigo-700 font-extrabold text-xs px-5 py-3 rounded-2xl shadow-md transition-all border-b-4 border-slate-300 active:border-b-0">
+                    Buka Buku Literasi SD <i class="fa-solid fa-book-open-reader ml-1"></i>
+                </button>
+            </div>
+
+            <!-- Adventure Map / Level Selection -->
+            <div class="space-y-4">
+                <h3 class="title-font text-center text-lg text-slate-700"><i class="fa-solid fa-map-location-dot text-rose-500 mr-1 animate-bounce"></i> Peta Misi Pancasila</h3>
+                
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-4 pt-2">
+                    <!-- LEVEL 1 CARD -->
+                    <div onclick="enterLevel(1)" class="cursor-pointer group bg-gradient-to-b from-sky-50 to-sky-100 border-4 border-sky-300 hover:border-sky-400 rounded-3xl p-4 text-center space-y-3 shadow-md hover:shadow-xl transition-all transform hover:-translate-y-1">
+                        <div class="w-14 h-14 bg-sky-500 text-white rounded-2xl flex items-center justify-center text-2xl mx-auto shadow-md border-2 border-white transition-transform group-hover:scale-110">
+                            <i class="fa-solid fa-book-open-reader"></i>
+                        </div>
+                        <div class="space-y-1">
+                            <h4 class="title-font text-sm text-sky-800">1. Buku Pintar</h4>
+                            <p class="text-[9px] text-slate-500 leading-normal font-semibold">Buka rahasia lambang asli & contoh aksi mulia!</p>
+                        </div>
+                        <span id="badge-level1" class="bg-slate-200 text-slate-600 text-[9px] font-extrabold px-3 py-1 rounded-full uppercase tracking-wider block">Belum Dibuka</span>
+                    </div>
+
+                    <!-- LEVEL 2 CARD -->
+                    <div id="card-level2" onclick="enterLevel(2)" class="cursor-not-allowed bg-gradient-to-b from-slate-50 to-slate-100 border-4 border-slate-300 rounded-3xl p-4 text-center space-y-3 shadow-md relative transition-all">
+                        <div id="icon-level2" class="w-14 h-14 bg-slate-400 text-white rounded-2xl flex items-center justify-center text-2xl mx-auto shadow-md border-2 border-white">
+                            <i class="fa-solid fa-puzzle-piece"></i>
+                        </div>
+                        <div class="space-y-1">
+                            <h4 class="title-font text-sm text-slate-500" id="title-level2">2. Cocokkan Lambang</h4>
+                            <p class="text-[9px] text-slate-400 leading-normal font-semibold" id="desc-level2">Tebak & cocokkan lambang perisai Garuda!</p>
+                        </div>
+                        <span id="badge-level2" class="bg-slate-300 text-slate-500 text-[9px] font-extrabold px-3 py-1 rounded-full uppercase tracking-wider block"><i class="fa-solid fa-lock mr-1"></i> Terkunci</span>
+                    </div>
+
+                    <!-- LEVEL 3 CARD -->
+                    <div id="card-level3" onclick="enterLevel(3)" class="cursor-not-allowed bg-gradient-to-b from-slate-50 to-slate-100 border-4 border-slate-300 rounded-3xl p-4 text-center space-y-3 shadow-md relative transition-all">
+                        <div id="icon-level3" class="w-14 h-14 bg-slate-400 text-white rounded-2xl flex items-center justify-center text-2xl mx-auto shadow-md border-2 border-white">
+                            <i class="fa-solid fa-masks-theater"></i>
+                        </div>
+                        <div class="space-y-1">
+                            <h4 class="title-font text-sm text-slate-500" id="title-level3">3. Kuis Aksi Acak</h4>
+                            <p class="text-[9px] text-slate-400 leading-normal font-semibold" id="desc-level3">Asah otak kognitifmu lewat kuis acak cerdas!</p>
+                        </div>
+                        <span id="badge-level3" class="bg-slate-300 text-slate-500 text-[9px] font-extrabold px-3 py-1 rounded-full uppercase tracking-wider block"><i class="fa-solid fa-lock mr-1"></i> Terkunci</span>
+                    </div>
+
+                    <!-- BONUS LEVEL 4 CARD -->
+                    <div id="card-level4" onclick="enterLevel(5)" class="cursor-not-allowed bg-gradient-to-b from-slate-50 to-slate-100 border-4 border-slate-300 rounded-3xl p-4 text-center space-y-3 shadow-md relative transition-all">
+                        <div id="icon-level4" class="w-14 h-14 bg-slate-400 text-white rounded-2xl flex items-center justify-center text-2xl mx-auto shadow-md border-2 border-white">
+                            <i class="fa-solid fa-filter"></i>
+                        </div>
+                        <div class="space-y-1">
+                            <h4 class="title-font text-sm text-slate-500" id="title-level4">4. Pilah Aksi Baik</h4>
+                            <p class="text-[9px] text-slate-400 leading-normal font-semibold" id="desc-level4">Pilahlah perilaku terpuji ke dalam keranjang hebat!</p>
+                        </div>
+                        <span id="badge-level4" class="bg-slate-300 text-slate-500 text-[9px] font-extrabold px-3 py-1 rounded-full uppercase tracking-wider block"><i class="fa-solid fa-lock mr-1"></i> Terkunci</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Interactive Bonus Room: Evaluation, Rating, & Certificate Area -->
+            <div id="certificateBonusArea" class="bg-gradient-to-r from-amber-100 to-yellow-100 border-4 border-dashed border-amber-400 rounded-[32px] p-6 flex flex-col gap-6 shadow-sm hidden">
+                <div class="flex flex-col md:flex-row justify-between items-center gap-4">
+                    <div class="flex items-center gap-3">
+                        <div class="text-4xl text-amber-500 animate-bounce">
+                            <i class="fa-solid fa-medal"></i>
+                        </div>
+                        <div>
+                            <h4 class="title-font text-base text-amber-950">🎉 Semua Tantangan Selesai Hebat!</h4>
+                            <p class="text-xs text-amber-800 font-semibold">Kamu berhak mendapatkan piagam Pahlawan Pancasila dan mengevaluasi pemahamanmu!</p>
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap gap-2 w-full md:w-auto">
+                        <button onclick="enterScoreEvaluation()" class="flex-grow md:flex-none bg-emerald-500 hover:bg-emerald-600 text-white font-extrabold text-xs px-5 py-3 rounded-2xl shadow-md transition-all">
+                            <i class="fa-solid fa-square-poll-vertical mr-1"></i> Cek Nilai & Pemahaman
+                        </button>
+                        <button onclick="enterLevel(4)" class="flex-grow md:flex-none bg-amber-500 hover:bg-amber-600 text-white font-extrabold text-xs px-5 py-3 rounded-2xl shadow-md transition-all">
+                            <i class="fa-solid fa-file-signature mr-1"></i> Ambil Sertifikatku!
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Game Rating Section for kids -->
+                <div class="border-t-2 border-amber-300/40 pt-4 text-center space-y-3">
+                    <h5 class="font-extrabold text-xs text-amber-950">🌟 Berikan Bintang & Ulasan untuk Game Ini 🌟</h5>
+                    <div class="flex justify-center gap-2" id="ratingStarsContainer">
+                        <button onclick="rateGame(1)" class="text-2xl text-slate-300 hover:scale-110 transition-transform"><i class="fa-solid fa-star"></i></button>
+                        <button onclick="rateGame(2)" class="text-2xl text-slate-300 hover:scale-110 transition-transform"><i class="fa-solid fa-star"></i></button>
+                        <button onclick="rateGame(3)" class="text-2xl text-slate-300 hover:scale-110 transition-transform"><i class="fa-solid fa-star"></i></button>
+                        <button onclick="rateGame(4)" class="text-2xl text-slate-300 hover:scale-110 transition-transform"><i class="fa-solid fa-star"></i></button>
+                        <button onclick="rateGame(5)" class="text-2xl text-slate-300 hover:scale-110 transition-transform"><i class="fa-solid fa-star"></i></button>
+                    </div>
+                    <div class="max-w-md mx-auto flex gap-2">
+                        <input type="text" id="gameFeedback" placeholder="Tulis masukan lucumu di sini..." class="w-full text-xs px-4 py-2 rounded-xl border-2 border-amber-200 outline-none focus:border-amber-400 font-semibold text-slate-700">
+                        <button onclick="submitFeedback()" class="bg-amber-600 text-white font-extrabold text-xs px-4 py-2 rounded-xl">Kirim</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== LITERASI: MODUL MATERI PKN SD & SEJARAH ==================== -->
+        <section id="stage-literasi" class="w-full max-w-4xl bg-white border-4 border-indigo-400 rounded-[36px] shadow-2xl p-6 sm:p-8 space-y-6 hidden animate-fadeIn">
+            <div class="flex justify-between items-center border-b-2 border-slate-100 pb-4">
+                <div class="flex items-center gap-2">
+                    <div id="logoGarudaPancasilaLitHeader" class="w-10 h-10 bg-slate-50 p-1 rounded-xl flex items-center justify-center border border-slate-200 shadow-sm">
+                        <!-- Diisi vector resmi -->
+                    </div>
+                    <h2 class="title-font text-base sm:text-lg text-indigo-800">Perpustakaan Pintar Garuda</h2>
+                </div>
+                <button onclick="backToLobby()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-extrabold px-3 py-2 rounded-xl border-2 border-slate-300 flex items-center gap-1 transition-all">
+                    <i class="fa-solid fa-house"></i> Peta Misi
+                </button>
+            </div>
+
+            <!-- Tab Navigation for Literacy -->
+            <div class="flex flex-wrap gap-2 border-b border-slate-200 pb-2">
+                <button onclick="toggleLiterasiTab('pengertian')" id="tab-pengertian" class="px-4 py-2 bg-indigo-500 text-white font-bold text-xs rounded-xl shadow-sm">Apa itu Pancasila?</button>
+                <button onclick="toggleLiterasiTab('sejarah')" id="tab-sejarah" class="px-4 py-2 bg-slate-100 text-slate-600 font-bold text-xs rounded-xl">Sejarah Lahirnya</button>
+                <button onclick="toggleLiterasiTab('makna')" id="tab-makna" class="px-4 py-2 bg-slate-100 text-slate-600 font-bold text-xs rounded-xl">Makna Lambang Negara</button>
+            </div>
+
+            <!-- Content Container 1: Pengertian -->
+            <div id="lit-pengertian" class="space-y-4 text-left lit-content">
+                <div class="bg-indigo-50 border-2 border-indigo-100 p-4 rounded-3xl">
+                    <h3 class="title-font text-base text-indigo-900 mb-2">🇮🇩 Asal Usul Kata Pancasila</h3>
+                    <p class="text-xs text-slate-700 leading-relaxed font-semibold">
+                        Kata <strong>Pancasila</strong> diambil dari bahasa kuno bernama bahasa Sansekerta. Terdiri dari dua kata:
+                    </p>
+                    <ul class="list-disc pl-5 mt-2 text-xs text-slate-700 space-y-1 font-semibold">
+                        <li><strong>Panca:</strong> yang artinya adalah <strong>Lima</strong>.</li>
+                        <li><strong>Sila:</strong> yang artinya adalah <strong>Dasar, Aturan, atau Tiang</strong>.</li>
+                    </ul>
+                    <p class="text-xs text-slate-700 leading-relaxed font-semibold mt-3">
+                        Jadi, Pancasila adalah <strong>Lima Aturan Dasar</strong> bagi seluruh masyarakat Indonesia dalam berperilaku di kehidupan sehari-hari agar Indonesia menjadi negara yang damai, bersatu, dan hebat!
+                    </p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="bg-emerald-50 border border-emerald-200 p-4 rounded-3xl">
+                        <h4 class="font-bold text-xs text-emerald-800"><i class="fa-solid fa-face-smile text-sm mr-1"></i> Kenapa Kita Harus Belajar Pancasila?</h4>
+                        <p class="text-[11px] text-slate-600 leading-relaxed mt-2">
+                            Pancasila adalah penuntun kebaikan. Dengan Pancasila, kita diajarkan menyayangi teman yang berbeda suku, taat beribadah, rukun bekerja sama, dan gemar menolong yang sedang kesusahan.
+                        </p>
+                    </div>
+                    <div class="bg-amber-50 border border-amber-200 p-4 rounded-3xl flex items-center justify-center">
+                        <div class="text-center space-y-2">
+                            <span class="text-3xl">🛡️</span>
+                            <p class="text-[10px] font-extrabold text-amber-950 uppercase">Kenali Lambang Negara</p>
+                            <p class="text-[10px] text-amber-800">Garuda Pancasila adalah simbol kemegahan dan kekuatan negara kita!</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Content Container 2: Sejarah -->
+            <div id="lit-sejarah" class="space-y-4 text-left lit-content hidden">
+                <div class="bg-orange-50 border border-orange-200 p-4 rounded-3xl space-y-3">
+                    <h3 class="title-font text-base text-orange-950">⏳ Kisah Lahirnya Pancasila</h3>
+                    <p class="text-xs text-slate-700 leading-relaxed">
+                        Dahulu kala, sebelum Indonesia merdeka, para pahlawan kita berkumpul dalam sebuah organisasi bernama <strong>BPUPKI</strong> (Badan Penyelidik Usaha-usaha Persiapan Kemerdekaan Indonesia). Mereka berdiskusi mencari pondasi dasar negara.
+                    </p>
+                    <div class="border-l-4 border-amber-400 pl-3 italic text-xs text-slate-600">
+                        "Pada tanggal 1 Juni 1945, Bapak Soekarno (Presiden pertama kita) berpidato mengusulkan nama 'Pancasila' sebagai dasar negara kita."
+                    </div>
+                    <p class="text-xs text-slate-700 leading-relaxed">
+                        Oleh karena itu, setiap tanggal <strong>1 Juni</strong>, kita semua memperingati hari yang sangat bersejarah, yaitu <strong>Hari Lahir Pancasila</strong>. Pancasila kemudian disahkan secara resmi pada tanggal 18 Agustus 1945.
+                    </p>
+                </div>
+                <div class="bg-slate-50 border border-slate-200 p-4 rounded-2xl text-[11px] text-slate-600 leading-relaxed">
+                    <span class="font-bold text-slate-800 block mb-1">💡 Tahukah Kamu?</span>
+                    Lambang negara dirancang oleh Sultan Hamid II dari Pontianak, lalu disempurnakan oleh Presiden Soekarno sehingga menjadi burung garuda yang gagah perkasa seperti sekarang.
+                </div>
+            </div>
+
+            <!-- Content Container 3: Makna -->
+            <div id="lit-makna" class="space-y-4 text-left lit-content hidden">
+                <div class="bg-emerald-50 border border-emerald-200 p-4 rounded-3xl space-y-3">
+                    <h3 class="title-font text-base text-emerald-950">🦅 Arti Detil Lambang Garuda Pancasila</h3>
+                    <p class="text-xs text-slate-700 leading-relaxed">
+                        Garuda digambarkan sebagai burung perkasa berwarna emas yang melambangkan <strong>kejayaan dan kemuliaan</strong> bangsa Indonesia. Mari hitung bulu-bulu di sayapnya:
+                    </p>
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-3 text-center text-xs">
+                        <div class="bg-white p-2.5 rounded-2xl border border-slate-200">
+                            <span class="font-black text-emerald-600 block text-lg">17</span>
+                            <span class="text-[9px] font-bold text-slate-500">Helai Bulu Sayap (Tanggal Merdeka)</span>
+                        </div>
+                        <div class="bg-white p-2.5 rounded-2xl border border-slate-200">
+                            <span class="font-black text-emerald-600 block text-lg">8</span>
+                            <span class="text-[9px] font-bold text-slate-500">Helai Bulu Ekor (Bulan Agustus)</span>
+                        </div>
+                        <div class="bg-white p-2.5 rounded-2xl border border-slate-200">
+                            <span class="font-black text-emerald-600 block text-lg">19</span>
+                            <span class="text-[9px] font-bold text-slate-500">Helai Bulu Pangkal Ekor</span>
+                        </div>
+                        <div class="bg-white p-2.5 rounded-2xl border border-slate-200">
+                            <span class="font-black text-emerald-600 block text-lg">45</span>
+                            <span class="text-[9px] font-bold text-slate-500">Helai Bulu Leher (Tahun 1945)</span>
+                        </div>
+                    </div>
+                    <p class="text-xs text-slate-700 leading-relaxed mt-2">
+                        Jika digabungkan, jumlah bulu tersebut melambangkan hari kemerdekaan Indonesia, yaitu <strong>17 Agustus 1945</strong>! Keren sekali ya!
+                    </p>
+                </div>
+                <div class="bg-white border-2 border-amber-300 p-4 rounded-3xl flex flex-col sm:flex-row items-center gap-4">
+                    <div id="logoGarudaPancasilaSlogan" class="w-16 h-16 bg-white border border-slate-200 p-1.5 rounded-2xl flex items-center justify-center">
+                        <!-- Diisi vector resmi -->
+                    </div>
+                    <div class="text-left">
+                        <h4 class="font-extrabold text-xs text-slate-800">Slogan "Bhinneka Tunggal Ika"</h4>
+                        <p class="text-[11px] text-slate-500 leading-relaxed">
+                            Cengkeraman kaki garuda pada pita bertuliskan "Bhinneka Tunggal Ika" yang berarti <strong>berbeda-beda tetapi tetap satu jua</strong>. Menandakan meskipun Indonesia terdiri dari banyak suku, agama, dan bahasa, kita tetap satu kesatuan utuh Indonesia rukun!
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== LEVEL 1: SMART PANCASILA BOOK ==================== -->
+        <section id="level-1" class="w-full max-w-4xl bg-white border-4 border-sky-400 rounded-[36px] shadow-2xl p-6 sm:p-8 space-y-6 hidden animate-fadeIn">
+            <div class="flex justify-between items-center border-b-2 border-slate-100 pb-4">
+                <div class="flex items-center gap-2">
+                    <span class="w-10 h-10 bg-sky-500 text-white rounded-xl flex items-center justify-center text-xl shadow-md"><i class="fa-solid fa-book-open"></i></span>
+                    <h2 class="title-font text-base sm:text-lg text-sky-800">Misi 1: Mengenal Perisai Garuda</h2>
+                </div>
+                <button onclick="backToLobby()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-extrabold px-3 py-2 rounded-xl border-2 border-slate-300 flex items-center gap-1 transition-all">
+                    <i class="fa-solid fa-house"></i> Peta Misi
+                </button>
+            </div>
+
+            <!-- Dialogue box with Garu -->
+            <div class="bg-sky-50 border-2 border-sky-200 rounded-2xl p-4 flex gap-4 items-center">
+                <div id="m1MascotContainer" class="w-14 h-14 bg-amber-400 rounded-full flex items-center justify-center flex-shrink-0 border-2 border-white shadow-sm overflow-hidden">
+                    <!-- Dinamis Diisi Mascot Sesuai Level -->
+                </div>
+                <p class="text-xs text-slate-700 font-semibold leading-relaxed">
+                    Klik setiap tombol Sila di bawah! Pelajari **Lambang Asli Perisai Garuda** dan contoh sikap terpuji sehari-hari ya! Baca kelima-limanya untuk membuka Misi Kedua!
+                </p>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-5 gap-3" id="silaSelectorsContainer">
+                <!-- Sila buttons loaded with custom SVGs -->
+            </div>
+
+            <div id="silaDetailBox" class="bg-slate-50 border-2 border-slate-200 rounded-3xl p-6 space-y-4 min-h-[220px] flex flex-col justify-center text-center">
+                <div class="space-y-2">
+                    <span class="text-5xl">📖</span>
+                    <h3 class="title-font text-base sm:text-lg text-slate-700">Ayo Klik Salah Satu Sila di Atas!</h3>
+                    <p class="text-xs text-slate-500 font-semibold">Garu akan mengajarimu bunyi Pancasila, makna lambang perisai yang sesungguhnya, beserta contoh aksi nyata.</p>
+                </div>
+            </div>
+
+            <div class="flex justify-end pt-2">
+                <button onclick="completeLevel1()" id="completeLvl1Btn" class="bg-slate-300 text-slate-500 font-extrabold text-xs px-6 py-3.5 rounded-2xl cursor-not-allowed transition-all" disabled>
+                    Selesaikan Membaca & Buka Misi 2 <i class="fa-solid fa-arrow-right ml-1"></i>
+                </button>
+            </div>
+        </section>
+
+        <!-- ==================== LEVEL 2: SYMBOL MATCHING GAME ==================== -->
+        <section id="level-2" class="w-full max-w-4xl bg-white border-4 border-emerald-400 rounded-[36px] shadow-2xl p-6 sm:p-8 space-y-6 hidden animate-fadeIn">
+            <div class="flex justify-between items-center border-b-2 border-slate-100 pb-4">
+                <div class="flex items-center gap-2">
+                    <span class="w-10 h-10 bg-emerald-500 text-white rounded-xl flex items-center justify-center text-xl shadow-md"><i class="fa-solid fa-puzzle-piece"></i></span>
+                    <h2 class="title-font text-base sm:text-lg text-emerald-800">Misi 2: Cocokkan Lambang Perisai (Teracak!)</h2>
+                </div>
+                <button onclick="backToLobby()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-extrabold px-3 py-2 rounded-xl border-2 border-slate-300 flex items-center gap-1 transition-all">
+                    <i class="fa-solid fa-house"></i> Peta Misi
+                </button>
+            </div>
+
+            <div class="bg-emerald-50 border-2 border-emerald-200 rounded-2xl p-4 flex gap-4 items-center">
+                <div id="m2MascotContainer" class="w-14 h-14 bg-amber-400 rounded-full flex items-center justify-center flex-shrink-0 border-2 border-white shadow-sm overflow-hidden">
+                    <!-- Dinamis Diisi Mascot Sesuai Level -->
+                </div>
+                <div class="text-xs font-semibold leading-relaxed text-slate-700">
+                    <p class="font-extrabold text-emerald-900 text-xs">Cara Bermain:</p>
+                    <ol class="list-decimal pl-4 space-y-0.5">
+                        <li>Ketuk **Satu Lambang Otentik** di sebelah kiri.</li>
+                        <li>Lalu ketuk **Sila Pancasila yang Sesuai** di sebelah kanan! (Kedua sisi diacak sepenuhnya!)</li>
+                    </ol>
+                </div>
+            </div>
+
+            <!-- Matching Game Interface Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 pt-2">
+                <!-- Left Column: The Symbols (Clickables) -->
+                <div class="space-y-4">
+                    <h3 class="font-extrabold text-[10px] text-slate-400 uppercase tracking-wider text-center">Pilih Lambang Perisai</h3>
+                    <div class="grid grid-cols-5 md:grid-cols-1 gap-3" id="matchingSymbolsContainer">
+                        <!-- Dynamic rendered symbols buttons -->
+                    </div>
+                </div>
+
+                <!-- Right Column: Sila Text Targets (ACAK / SHUFFLED!) -->
+                <div class="space-y-4">
+                    <h3 class="font-extrabold text-[10px] text-slate-400 uppercase tracking-wider text-center">Pilih Sila yang Benar</h3>
+                    <div class="space-y-3" id="matchingSilasContainer">
+                        <!-- Dynamic rendered sila boxes -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom Status Action -->
+            <div class="flex justify-between items-center pt-4 border-t border-slate-100">
+                <span class="text-xs font-extrabold text-slate-500" id="matchProgressText">Tercocok: 0 dari 5</span>
+                <button onclick="checkAndCompleteLevel2()" id="completeLvl2Btn" class="bg-slate-300 text-slate-500 font-extrabold text-xs px-6 py-3.5 rounded-2xl cursor-not-allowed transition-all" disabled>
+                    Selesaikan & Buka Misi Kuis 3 <i class="fa-solid fa-arrow-right ml-1"></i>
+                </button>
+            </div>
+        </section>
+
+        <!-- ==================== LEVEL 3: RANDOMIZED SCENARIO QUIZ ==================== -->
+        <section id="level-3" class="w-full max-w-4xl bg-white border-4 border-rose-400 rounded-[36px] shadow-2xl p-6 sm:p-8 space-y-6 hidden animate-fadeIn">
+            <div class="flex justify-between items-center border-b-2 border-slate-100 pb-4">
+                <div class="flex items-center gap-2">
+                    <span class="w-10 h-10 bg-rose-500 text-white rounded-xl flex items-center justify-center text-xl shadow-md"><i class="fa-solid fa-masks-theater"></i></span>
+                    <h2 class="title-font text-base sm:text-lg text-rose-800">Misi 3: Kuis Aksi Baikku (Acak Cerdas!)</h2>
+                </div>
+                <button onclick="backToLobby()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-extrabold px-3 py-2 rounded-xl border-2 border-slate-300 flex items-center gap-1 transition-all">
+                    <i class="fa-solid fa-house"></i> Peta Misi
+                </button>
+            </div>
+
+            <!-- Quiz Play Arena Container -->
+            <div id="quizArenaContainerSD" class="space-y-6">
+                <div class="flex justify-between items-center text-xs">
+                    <span class="font-extrabold text-rose-800 uppercase tracking-wider">Pertanyaan <span id="curQuestNum">1</span> dari 5</span>
+                    <span class="bg-amber-100 text-amber-800 font-extrabold px-3 py-1 rounded-full inline-flex items-center gap-1"><i class="fa-solid fa-star animate-pulse"></i> <span id="currentLevelStars">0</span> Bintang</span>
+                </div>
+                <div class="w-full bg-slate-100 h-2.5 rounded-full overflow-hidden">
+                    <div class="bg-rose-500 h-full transition-all duration-300" id="quizProgBar" style="width: 20%"></div>
+                </div>
+
+                <div class="bg-rose-50 rounded-3xl p-6 border-2 border-rose-100 text-center space-y-4">
+                    <div class="w-16 h-16 bg-white border-2 border-rose-200 text-rose-600 rounded-full flex items-center justify-center text-2xl mx-auto shadow-sm" id="scenarioIcon">
+                        <i class="fa-solid fa-hands-holding-child"></i>
+                    </div>
+                    <h3 class="title-font text-base sm:text-lg text-slate-800 leading-normal" id="questionBoxText">"Siti membantu Ibu menyiram bunga di kebun."</h3>
+                    <p class="text-xs text-slate-500 font-bold" id="questionDeedHeading">Aksi terpuji ini termasuk dalam pengamalan sila ke berapa ya?</p>
+                </div>
+
+                <div class="grid grid-cols-2 sm:grid-cols-5 gap-3" id="quizAnswersContainer">
+                    <!-- Dynamic randomized answers A-E rendering -->
+                </div>
+
+                <div id="quizExplanationBox" class="bg-emerald-50 border-2 border-emerald-200 p-4 rounded-2xl text-xs text-slate-700 font-semibold space-y-1.5 hidden animate-fadeIn">
+                    <span class="text-emerald-700 font-extrabold block"><i class="fa-solid fa-face-smile-wink mr-1"></i> Penjelasan Cerdas Garu:</span>
+                    <p id="explanationText" class="leading-relaxed"></p>
+                </div>
+
+                <div class="flex justify-end pt-2">
+                    <button onclick="goToNextQuestionSD()" id="nextQuizBtnSD" class="bg-slate-300 text-slate-500 font-extrabold text-xs px-6 py-3.5 rounded-2xl cursor-not-allowed transition-all" disabled>
+                        Sila Lanjut <i class="fa-solid fa-arrow-right ml-1"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== NEW GAME LEVEL 4: PILAH AKSI TERPUJI ==================== -->
+        <section id="level-4" class="w-full max-w-4xl bg-white border-4 border-amber-400 rounded-[36px] shadow-2xl p-6 sm:p-8 space-y-6 hidden animate-fadeIn">
+            <div class="flex justify-between items-center border-b-2 border-slate-100 pb-4">
+                <div class="flex items-center gap-2">
+                    <span class="w-10 h-10 bg-amber-500 text-white rounded-xl flex items-center justify-center text-xl shadow-md"><i class="fa-solid fa-filter"></i></span>
+                    <h2 class="title-font text-base sm:text-lg text-amber-800">Misi 4: Pilah Perilaku Terpuji (10 Soal Acak)</h2>
+                </div>
+                <button onclick="backToLobby()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-extrabold px-3 py-2 rounded-xl border-2 border-slate-300 flex items-center gap-1 transition-all">
+                    <i class="fa-solid fa-house"></i> Peta Misi
+                </button>
+            </div>
+
+            <div class="bg-amber-50 border-2 border-amber-200 rounded-2xl p-4 flex gap-4 items-center">
+                <div id="m4MascotContainer" class="w-14 h-14 bg-amber-400 rounded-full flex items-center justify-center flex-shrink-0 border-2 border-white shadow-sm overflow-hidden">
+                    <!-- Dinamis Diisi Mascot Sesuai Level -->
+                </div>
+                <div class="text-xs font-semibold leading-relaxed text-slate-700 text-left">
+                    <p class="font-extrabold text-amber-900">Cara Memilah Aksi:</p>
+                    <p>Klasifikasikan pernyataan moral berikut! Ketuk **Aksi Terpuji 👍** jika tindakan itu baik, atau ketuk **Tindakan Buruk 👎** jika tidak pantas ditiru.</p>
+                </div>
+            </div>
+
+            <!-- Sorting Playboard -->
+            <div class="space-y-6 text-center">
+                <div class="bg-slate-50 border-2 border-slate-200 rounded-3xl p-8 max-w-xl mx-auto shadow-inner relative overflow-hidden">
+                    <span id="sortProgress" class="absolute top-2 right-4 text-xs font-bold text-slate-400">1 / 10</span>
+                    <p class="text-xs text-amber-600 font-extrabold uppercase tracking-widest">Pernyataan Perilaku:</p>
+                    <h3 id="sortCardText" class="title-font text-base sm:text-xl text-slate-800 mt-2 leading-relaxed">"Mencoret-coret meja sekolah..."</h3>
+                </div>
+
+                <!-- Sorting Buckets -->
+                <div class="grid grid-cols-2 gap-4 max-w-lg mx-auto">
+                    <button onclick="submitSortAnswer(true)" class="p-6 bg-emerald-500 hover:bg-emerald-600 border-b-4 border-emerald-700 text-white rounded-3xl shadow-md font-extrabold text-sm flex flex-col items-center justify-center gap-2 transform active:scale-95 transition-all">
+                        <i class="fa-solid fa-circle-check text-3xl"></i>
+                        Aksi Terpuji 👍
+                    </button>
+                    <button onclick="submitSortAnswer(false)" class="p-6 bg-rose-500 hover:bg-rose-600 border-b-4 border-rose-700 text-white rounded-3xl shadow-md font-extrabold text-sm flex flex-col items-center justify-center gap-2 transform active:scale-95 transition-all">
+                        <i class="fa-solid fa-circle-xmark text-3xl"></i>
+                        Tindakan Buruk 👎
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== EVALUATION: CEK SKOR & TINGKAT PEMAHAMAN ==================== -->
+        <section id="stage-evaluation" class="w-full max-w-3xl bg-white border-4 border-emerald-400 rounded-[36px] shadow-2xl p-6 sm:p-8 space-y-6 hidden animate-fadeIn">
+            <div class="flex justify-between items-center border-b-2 border-slate-100 pb-4">
+                <div class="flex items-center gap-2">
+                    <span class="w-10 h-10 bg-emerald-500 text-white rounded-xl flex items-center justify-center text-xl shadow-md"><i class="fa-solid fa-square-poll-vertical"></i></span>
+                    <h2 class="title-font text-base sm:text-lg text-emerald-800">Lembar Hasil & Pemahaman Siswa</h2>
+                </div>
+                <button onclick="backToLobby()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-extrabold px-3 py-2 rounded-xl border-2 border-slate-300 flex items-center gap-1 transition-all">
+                    <i class="fa-solid fa-house"></i> Peta Misi
+                </button>
+            </div>
+
+            <div class="bg-gradient-to-r from-emerald-50 to-emerald-100 p-6 rounded-3xl border-2 border-emerald-300 text-center space-y-3">
+                <div class="w-16 h-16 bg-white border-4 border-emerald-400 rounded-full mx-auto overflow-hidden flex items-center justify-center shadow-md">
+                    <img id="evalAvatar" src="" class="w-full h-full object-cover hidden">
+                    <i id="evalPlaceholder" class="fa-solid fa-user-astronaut text-3xl text-emerald-400"></i>
+                </div>
+                <div>
+                    <h3 id="evalStudentName" class="title-font text-lg text-emerald-950">Nama Siswa</h3>
+                    <p id="evalStudentDetail" class="text-xs text-slate-500 font-extrabold"></p>
+                </div>
+                <div class="bg-white p-3 rounded-2xl max-w-xs mx-auto border border-emerald-200 shadow-sm">
+                    <span class="text-[10px] text-slate-400 font-bold block uppercase tracking-wider">Total Nilai & Bintang Anda</span>
+                    <span id="evalTotalScore" class="title-font text-3xl text-amber-500">0 Bintang</span>
+                </div>
+            </div>
+
+            <!-- Sila by Sila Understanding breakdown -->
+            <div class="space-y-4">
+                <h4 class="title-font text-sm text-slate-700 text-left"><i class="fa-solid fa-brain text-emerald-500 mr-1"></i> Analisis Tingkat Pemahaman Pancasila:</h4>
+                <div class="space-y-2" id="understandingBreakdown">
+                    <!-- Dynamic rendering of sila understanding status -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== STAGE 4: THE CERTIFICATE ROOM ==================== -->
+        <section id="stage-certificate" class="w-full max-w-4xl bg-white border-4 border-amber-400 rounded-[36px] shadow-2xl p-6 sm:p-8 space-y-8 hidden animate-fadeIn">
+            <!-- Header Level -->
+            <div class="flex justify-between items-center border-b-2 border-slate-100 pb-4">
+                <div class="flex items-center gap-2">
+                    <span class="w-10 h-10 bg-amber-500 text-white rounded-xl flex items-center justify-center text-xl shadow-md"><i class="fa-solid fa-award animate-bounce"></i></span>
+                    <h2 class="title-font text-base sm:text-lg text-amber-800">Kamar Piagam Kelulusan</h2>
+                </div>
+                <button onclick="backToLobby()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-extrabold px-3 py-2 rounded-xl border-2 border-slate-300 flex items-center gap-1 transition-all">
+                    <i class="fa-solid fa-house"></i> Peta Misi
+                </button>
+            </div>
+
+            <!-- Congratulatory Visual Panel with Official + Mascot Combo -->
+            <div class="bg-gradient-to-r from-yellow-100 via-amber-50 to-orange-100 rounded-3xl p-6 border-4 border-amber-400 text-center space-y-4 relative overflow-hidden">
+                <div class="absolute -top-10 -right-10 w-24 h-24 bg-yellow-200 rounded-full opacity-40 blur-lg"></div>
+                
+                <h3 class="title-font text-lg sm:text-xl text-amber-900 uppercase tracking-wide">🏆 SELAMAT TELAH MENUNTASKAN PETUALANGAN PANCASILA BERSAMA GARUDA CILIK! 🏆</h3>
+                
+                <!-- Dynamic Mascot Evolution Showcase side-by-side with Official Garuda -->
+                <div class="flex flex-col sm:flex-row justify-center items-center gap-6 py-4">
+                    <!-- Official National Emblem (Vektor Inline murni beresolusi tinggi) -->
+                    <div class="flex flex-col items-center gap-1.5">
+                        <span class="text-[10px] font-extrabold text-slate-400 uppercase tracking-widest">Lambang Negara Resmi</span>
+                        <div id="logoGarudaPancasilaOfficial" class="w-32 h-32 bg-white p-2.5 rounded-3xl border border-amber-300 shadow-md flex items-center justify-center">
+                            <!-- Diisi vector resmi -->
+                        </div>
+                    </div>
+                    <div class="text-3xl text-amber-500 font-bold hidden sm:block"><i class="fa-solid fa-handshake"></i></div>
+                    <!-- Kid Mascot -->
+                    <div class="flex flex-col items-center gap-1.5">
+                        <span class="text-[10px] font-extrabold text-slate-400 uppercase tracking-widest">Garuda Cilik Hebatmu</span>
+                        <div class="w-32 h-32 bg-amber-400 p-2 rounded-3xl border-4 border-white shadow-lg flex items-center justify-center overflow-hidden" id="certMascotEvolution">
+                            <!-- Shipped dynamic mascot inside -->
+                        </div>
+                    </div>
+                </div>
+                
+                <p class="text-xs text-slate-600 font-extrabold max-w-2xl mx-auto leading-relaxed">
+                    Wah hebat! Kamu telah menyelesaikan petualangan ini dengan gemilang. Kamu berhasil mendidik dirimu sendiri menjadi generasi emas berjiwa Pancasila!
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                <!-- Live Preview of Certificate (Tailored for printing) -->
+                <div class="border-4 border-dashed border-amber-300 rounded-3xl p-2 bg-amber-50/50 shadow-md">
+                    <div id="printableCertificate" class="bg-white border-8 border-amber-400 rounded-2xl p-6 text-center space-y-4 shadow-sm relative overflow-hidden" style="aspect-ratio: 1.414;">
+                        <!-- Certificate Watermarks/Decoratives -->
+                        <div class="absolute -top-16 -right-16 w-32 h-32 bg-yellow-200 rounded-full opacity-30"></div>
+                        <div class="absolute -bottom-16 -left-16 w-32 h-32 bg-emerald-200 rounded-full opacity-30"></div>
+                        
+                        <!-- Top Banner -->
+                        <div class="flex justify-between items-center border-b-2 border-amber-200 pb-2">
+                            <div class="text-left">
+                                <h4 class="text-[8px] font-black uppercase text-amber-800 tracking-wider">PIAGAM PENGHARGAAN BELAJAR PRAKTIS</h4>
+                                <h1 class="title-font text-xs text-emerald-600 leading-none">PROFIL PENGUATAN PANCASILA SD</h1>
+                                <p class="text-[6px] text-slate-400 font-bold uppercase mt-0.5">Sinergi Kewarganegaraan Sekolah Dasar</p>
+                            </div>
+                            <!-- Real official emblem embedded inside certificate (Vector Inline) -->
+                            <div id="logoGarudaPancasilaCertificate" class="w-10 h-10 flex-shrink-0">
+                                <!-- Diisi vector resmi -->
+                            </div>
+                        </div>
+
+                        <!-- Main Declaration -->
+                        <div class="space-y-1.5 py-1 flex flex-col items-center">
+                            <!-- Kid Profile Picture Embedded on Certificate -->
+                            <div class="relative w-12 h-12 bg-white border-2 border-amber-400 rounded-full overflow-hidden shadow-md mb-1">
+                                <img id="certAvatarImg" src="" class="w-full h-full object-cover hidden">
+                                <i id="certAvatarPlaceholder" class="fa-solid fa-user-astronaut text-xl text-amber-400 flex items-center justify-center h-full"></i>
+                            </div>
+                            <p class="text-[7px] text-slate-400 font-extrabold uppercase tracking-widest leading-none">Diberikan Kepada Siswa Berbakat:</p>
+                            <h2 id="certNameText" class="title-font text-sm text-amber-950 border-b-2 border-dotted border-amber-300 max-w-xs mx-auto py-0.5 leading-tight text-center">Siti Nurhaliza</h2>
+                            <p id="certSchoolText" class="text-[7px] text-slate-500 font-bold leading-none italic">SD NEGERI 1 CIBIRU • Kelas 4</p>
+                            <p class="text-[7px] text-slate-500 font-semibold leading-normal max-w-sm mx-auto pt-1 text-center">
+                                Atas keberanian, kecerdasan, serta dedikasi tingginya dalam mempelajari, mengamalkan, dan menuntaskan misi petualangan nilai-nilai luhur Pancasila dalam kehidupan sehari-hari secara hebat!
+                            </p>
+                        </div>
+
+                        <!-- Footer and stamps -->
+                        <div class="grid grid-cols-3 items-center gap-1 text-[6px] text-slate-500 font-semibold pt-1 border-t border-amber-100">
+                            <div class="text-left">
+                                <p>Gelar Lulusan:</p>
+                                <p class="font-extrabold text-emerald-600 text-[7px] uppercase">Pahlawan Pancasila Cilik</p>
+                            </div>
+                            <div class="flex justify-center">
+                                <div class="w-8 h-8 rounded-full border-2 border-amber-400 flex items-center justify-center text-amber-500 transform -rotate-12 bg-white font-black text-[6px]">
+                                    LULUS
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <p>Aspek Capaian:</p>
+                                <p class="font-bold text-slate-800">Karakter Unggul</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Actions and encouragement -->
+                <div class="space-y-4">
+                    <div class="flex flex-col gap-3">
+                        <button onclick="downloadCertificatePDF()" class="w-full py-3.5 bg-emerald-500 hover:bg-emerald-600 text-white font-extrabold rounded-2xl text-xs tracking-wider shadow-md hover:shadow-xl transition-all border-b-4 border-emerald-700 active:border-b-0 active:translate-y-1 transform hover:scale-[1.01] flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-file-pdf text-sm"></i> Simpan Piagam Hebatku (PDF)
+                        </button>
+                        <button onclick="backToLobby()" class="w-full py-3 bg-slate-100 hover:bg-slate-200 text-slate-700 font-extrabold rounded-2xl text-xs tracking-wider shadow-sm transition-all border-2 border-slate-300 flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-rotate-left"></i> Main Lagi / Halaman Utama
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER INFO -->
+    <footer class="bg-white border-t border-slate-200 py-6 mt-8 shadow-inner">
+        <div class="max-w-7xl mx-auto px-4 text-center space-y-3">
+            <div class="flex flex-wrap justify-center items-center gap-2 text-[10px] sm:text-xs font-extrabold text-slate-500">
+                <span>Dibuat Khusus Untuk:</span>
+                <span class="bg-sky-100 text-sky-800 px-2.5 py-0.5 rounded-full border border-sky-200">Siswa/i Sekolah Dasar</span>
+                <span class="bg-emerald-100 text-emerald-800 px-2.5 py-0.5 rounded-full border border-emerald-200">Profil Penguatan Pancasila</span>
+                <span class="bg-amber-100 text-amber-800 px-2.5 py-0.5 rounded-full border border-amber-200">Karakter Unggul Pancasila</span>
+            </div>
+            <p class="text-[10px] text-slate-400 font-semibold">
+                &copy; 2026 Project Media Pembelajaran Pendidikan Kewarganegaraan Siswa/i Sekolah Dasar.
+            </p>
+        </div>
+    </footer>
+
+    <!-- ==================== JAVASCRIPT GAME CONTROL ENGINE ==================== -->
+    <script>
+        // STATE MANAGEMENT
+        let gameState = {
+            playerName: "",
+            playerClass: "",
+            playerSchool: "",
+            playerPhoto: "", // base64 string
+            score: 0,
+            hasMute: false,
+            levelUnlocked: {
+                level1: true,
+                level2: false,
+                level3: false,
+                level4: false, // Misi 4: Pilah Aksi
+            },
+            levelCompleted: {
+                level1: false,
+                level2: false,
+                level3: false,
+                level4: false,
+            },
+            readSila: {
+                sila1: false,
+                sila2: false,
+                sila3: false,
+                sila4: false,
+                sila5: false
+            },
+            matchingSelection: {
+                symbolIdx: null,
+                silaIdx: null
+            },
+            matchedCount: 0,
+            quizCorrectAnswers: {
+                sila1: false,
+                sila2: false,
+                sila3: false,
+                sila4: false,
+                sila5: false
+            }
+        };
+
+        // DETIL VEKTOR GARUDA PANCASILA UTUH (Autentik & Presisi)
+        const vectorGarudaPancasila = `
+        <svg viewBox="0 0 160 160" class="w-full h-full drop-shadow-md">
+            <!-- Piringan emas / cahaya pendaran suci -->
+            <circle cx="80" cy="80" r="76" fill="#fef08a" opacity="0.3"/>
+            
+            <!-- Sayap Emas Kiri (17 helai sayap) -->
+            <g fill="#d97706" stroke="#b45309" stroke-width="1">
+                <path d="M70 65 Q15 45 20 20 Q40 40 68 62 Z"/>
+                <path d="M70 68 Q10 52 17 32 Q38 48 68 65 Z"/>
+                <path d="M70 71 Q8 60 15 44 Q35 56 68 68 Z"/>
+                <path d="M70 74 Q5 68 14 56 Q32 64 68 71 Z"/>
+                <path d="M70 77 Q4 76 13 68 Q30 72 68 74 Z"/>
+                <path d="M70 80 Q5 84 14 80 Q30 80 68 77 Z"/>
+                <path d="M70 83 Q8 92 17 92 Q32 88 68 80 Z"/>
+                <path d="M70 86 Q12 100 22 104 Q35 96 68 83 Z"/>
+            </g>
+
+            <!-- Sayap Emas Kanan (17 helai sayap) -->
+            <g fill="#d97706" stroke="#b45309" stroke-width="1">
+                <path d="M90 65 Q145 45 140 20 Q120 40 92 62 Z"/>
+                <path d="M90 68 Q150 52 143 32 Q122 48 92 65 Z"/>
+                <path d="M90 71 Q152 60 145 44 Q125 56 92 68 Z"/>
+                <path d="M90 74 Q155 68 146 56 Q128 64 92 71 Z"/>
+                <path d="M90 77 Q156 76 147 68 Q130 72 92 74 Z"/>
+                <path d="M90 80 Q155 84 146 80 Q130 80 92 77 Z"/>
+                <path d="M90 83 Q152 92 143 92 Q128 88 92 80 Z"/>
+                <path d="M90 86 Q148 100 138 104 Q125 96 92 83 Z"/>
+            </g>
+
+            <!-- Ekor Lebar (8 helai ekor) -->
+            <g fill="#d97706" stroke="#b45309" stroke-width="1">
+                <path d="M70 115 L60 145 Q80 152 100 145 L90 115 Z"/>
+                <line x1="65" y1="115" x2="65" y2="145" stroke="#b45309"/>
+                <line x1="70" y1="115" x2="72" y2="147" stroke="#b45309"/>
+                <line x1="75" y1="115" x2="80" y2="148" stroke="#b45309"/>
+                <line x1="80" y1="115" x2="88" y2="147" stroke="#b45309"/>
+                <line x1="85" y1="115" x2="95" y2="145" stroke="#b45309"/>
+            </g>
+
+            <!-- Pangkal Ekor (19 helai) & Leher Bulu Berkontur (45 helai) -->
+            <path d="M65 110 Q80 115 95 110 L90 115 Q80 120 70 115 Z" fill="#b45309"/>
+            <path d="M70 30 Q80 15 90 30 L85 55 L75 55 Z" fill="#eab308" stroke="#ca8a04" stroke-width="1"/>
+
+            <!-- Kepala Garuda Gagah Menghadap Kanan -->
+            <path d="M78 20 Q88 5 98 12 Q105 18 100 25 L88 32 Z" fill="#eab308" stroke="#ca8a04" stroke-width="1"/>
+            <path d="M96 15 Q106 18 102 24 L94 22 Z" fill="#f59e0b" stroke="#ca8a04"/> <!-- Paruh Panjang Perkasa -->
+            <circle cx="88" cy="18" r="2.5" fill="#1e293b"/> <!-- Mata Tajam -->
+
+            <!-- Perisai Khatulistiwa Besar di Dada (Warna & Pembagian Otentik) -->
+            <g stroke="#1e293b" stroke-width="2">
+                <!-- Sila 1: Tengah (Hitam) -->
+                <path d="M60 55 L100 55 L95 95 L80 105 L65 95 Z" fill="#1e293b"/>
+                <!-- Sila 2 & Sila 4: Kiri Atas (Merah), Kanan Atas (Putih) -->
+                <path d="M60 55 L80 55 L80 75 L60 75 Z" fill="#dc2626"/>
+                <path d="M80 55 L100 55 L100 75 L80 75 Z" fill="#ffffff"/>
+                <!-- Sila 3 & Sila 5: Kiri Bawah (Putih), Kanan Bawah (Merah) -->
+                <path d="M60 75 L80 75 L80 95 L65 95 Z" fill="#ffffff"/>
+                <path d="M80 75 L100 75 L95 95 L80 95 Z" fill="#dc2626"/>
+                
+                <!-- Perisai Tengah Kecil Berisi Bintang Emas Utama -->
+                <path d="M70 65 L90 65 L88 85 L80 90 L72 85 Z" fill="#1e293b" stroke="#ca8a04" stroke-width="1.5"/>
+                <polygon points="80,68 83,74 89,74 84,78 86,84 80,80 74,84 76,78 71,74 77,74" fill="#fbbf24"/>
+            </g>
+
+            <!-- Cakar Garuda Menggenggam Erat Pita Slogan -->
+            <circle cx="68" cy="120" r="4" fill="#fbbf24" stroke="#ca8a04"/>
+            <circle cx="92" cy="120" r="4" fill="#fbbf24" stroke="#ca8a04"/>
+
+            <!-- Pita Putih "BHINNEKA TUNGGAL IKA" melengkung anggun -->
+            <path d="M40 120 Q80 135 120 120 L115 128 Q80 142 45 128 Z" fill="#ffffff" stroke="#1e293b" stroke-width="1.5"/>
+            <text x="80" y="130" font-family="'Fredoka One', sans-serif" font-size="6.5" font-weight="900" fill="#1e293b" text-anchor="middle">BHINNEKA TUNGGAL IKA</text>
+        </svg>
+        `;
+
+        // EVOLUTION MASCOT SYSTEM (Growth level based on Star Count / Completion)
+        const mascots = {
+            egg: `<svg viewBox="0 0 100 100" class="w-full h-full transform hover:scale-105 transition-transform duration-300">
+                    <!-- Egg Base -->
+                    <ellipse cx="50" cy="55" rx="25" ry="32" fill="#fef3c7" stroke="#d97706" stroke-width="3"/>
+                    <path d="M35 55 L45 50 L50 60 L55 45 L65 55" stroke="#d97706" stroke-width="3" fill="none"/>
+                    <!-- Little cute eyes peeking from crack -->
+                    <circle cx="45" cy="48" r="3" fill="#1e293b"/>
+                    <circle cx="55" cy="48" r="3" fill="#1e293b"/>
+                    <path d="M48 52 Q50 54 52 52" stroke="#d97706" stroke-width="2" fill="none"/>
+                    <!-- Nest -->
+                    <path d="M20 80 Q50 90 80 80 Q75 75 25 75 Z" fill="#b45309"/>
+                </svg>`,
+            baby: `<svg viewBox="0 0 100 100" class="w-full h-full">
+                    <!-- Little chick wings -->
+                    <ellipse cx="22" cy="55" rx="8" ry="12" fill="#fbbf24" stroke="#d97706" stroke-width="2" transform="rotate(-15, 22, 55)"/>
+                    <ellipse cx="78" cy="55" rx="8" ry="12" fill="#fbbf24" stroke="#d97706" stroke-width="2" transform="rotate(15, 78, 55)"/>
+                    <!-- Body -->
+                    <circle cx="50" cy="55" r="24" fill="#f59e0b" stroke="#d97706" stroke-width="3" />
+                    <!-- Face -->
+                    <circle cx="42" cy="50" r="4.5" fill="#1e293b"/>
+                    <circle cx="58" cy="50" r="4.5" fill="#1e293b"/>
+                    <polygon points="46,55 54,55 50,65" fill="#ea580c"/>
+                    <!-- Egg shell cap -->
+                    <path d="M30 40 Q50 30 70 40 L65 30 L55 35 L45 30 L35 35 Z" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+                </svg>`,
+            teen: `<svg viewBox="0 0 100 100" class="w-full h-full animate-bounce">
+                    <!-- Wings -->
+                    <path d="M20 50 Q5 30 15 20 Q25 25 30 45" fill="#fbbf24" stroke="#d97706" stroke-width="2"/>
+                    <path d="M80 50 Q95 30 85 20 Q75 25 70 45" fill="#fbbf24" stroke="#d97706" stroke-width="2"/>
+                    <!-- Body -->
+                    <circle cx="50" cy="50" r="25" fill="#f59e0b" stroke="#d97706" stroke-width="3" />
+                    <!-- Headband of Merah Putih -->
+                    <rect x="26" y="28" width="48" height="6" fill="#ef4444" stroke="#d97706" stroke-width="1.5"/>
+                    <rect x="26" y="34" width="48" height="6" fill="#ffffff" stroke="#d97706" stroke-width="1.5"/>
+                    <!-- Eyes & Beak -->
+                    <circle cx="42" cy="46" r="4" fill="#1e293b" />
+                    <circle cx="58" cy="46" r="4" fill="#1e293b" />
+                    <polygon points="45,52 55,52 50,65" fill="#fbbf24" stroke="#d97706" stroke-width="1.5" />
+                </svg>`,
+            hero: `<svg viewBox="0 0 100 100" class="w-full h-full">
+                    <!-- Giant Shining Aura -->
+                    <circle cx="50" cy="50" r="48" fill="rgba(253, 224, 71, 0.4)" class="pulse-light"/>
+                    <!-- Giant Wings -->
+                    <path d="M25 50 Q5 15 15 5 Q35 15 35 45" fill="#d97706" stroke="#b45309" stroke-width="2.5"/>
+                    <path d="M75 50 Q95 15 85 5 Q65 15 65 45" fill="#d97706" stroke="#b45309" stroke-width="2.5"/>
+                    <!-- Main Body -->
+                    <circle cx="50" cy="52" r="25" fill="#f59e0b" stroke="#d97706" stroke-width="3" />
+                    <!-- Red-White Cape -->
+                    <path d="M25 52 L15 85 L35 85 Z" fill="#ef4444"/>
+                    <path d="M75 52 L85 85 L65 85 Z" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+                    <!-- Crown -->
+                    <polygon points="40,25 45,15 50,22 55,15 60,25" fill="#eab308" stroke="#ca8a04" stroke-width="2"/>
+                    <!-- Smiling Eyes & Beak -->
+                    <circle cx="42" cy="48" r="4" fill="#1e293b" />
+                    <circle cx="58" cy="48" r="4" fill="#1e293b" />
+                    <circle cx="40" cy="46" r="1" fill="#ffffff" />
+                    <circle cx="56" cy="46" r="1" fill="#ffffff" />
+                    <polygon points="44,54 56,54 50,68" fill="#eab308" stroke="#ca8a04" stroke-width="1.5" />
+                    <!-- Medal -->
+                    <circle cx="50" cy="74" r="5" fill="#fbbf24" stroke="#ca8a04" stroke-width="1.5"/>
+                    <path d="M47 67 L50 74 L53 67 Z" fill="#ef4444"/>
+                </svg>`
+        };
+
+        // Custom SVGs detailing authentic Sila shapes with exact backgrounds (100% Mirip Lambang Asli)
+        const svgEmblems = {
+            1: `<svg viewBox="0 0 100 100" class="w-12 h-12 mx-auto drop-shadow-sm">
+                    <!-- Background Perisai Hitam Bulat Bersudut -->
+                    <path d="M50 5 L90 25 L90 65 L50 95 L10 65 L10 25 Z" fill="#000000" stroke="#fbbf24" stroke-width="3"/>
+                    <!-- Bintang Emas Bersudut Lima Klasik dengan Kontur Halus -->
+                    <polygon points="50,20 58,36 78,36 62,48 68,68 50,56 32,68 38,48 22,36 42,36" fill="#fbbf24" />
+                </svg>`,
+            2: `<svg viewBox="0 0 100 100" class="w-12 h-12 mx-auto drop-shadow-sm">
+                    <!-- Background Perisai Merah -->
+                    <path d="M50 5 L90 25 L90 65 L50 95 L10 65 L10 25 Z" fill="#dc2626" stroke="#fbbf24" stroke-width="3"/>
+                    <!-- Rantai Bulat & Persegi Berjalin Membentuk Lingkaran Sempurna -->
+                    <g stroke="#fbbf24" stroke-width="3.5" fill="none">
+                        <!-- Lingkaran Luar Rantai -->
+                        <circle cx="50" cy="50" r="22" />
+                        <circle cx="50" cy="50" r="14" stroke="#ea580c" stroke-width="2"/>
+                    </g>
+                    <!-- Detail Siluet Mata Rantai (Alternating Kotak & Bulat) -->
+                    <g fill="#fbbf24">
+                        <rect x="46" y="22" width="8" height="8" rx="1"/>
+                        <circle cx="34" cy="29" r="4.5"/>
+                        <rect x="22" y="40" width="8" height="8" rx="1"/>
+                        <circle cx="26" cy="55" r="4.5"/>
+                        <rect x="34" y="68" width="8" height="8" rx="1"/>
+                        <circle cx="50" cy="74" r="4.5"/>
+                        <rect x="66" y="68" width="8" height="8" rx="1"/>
+                        <circle cx="74" cy="55" r="4.5"/>
+                        <rect x="74" y="40" width="8" height="8" rx="1"/>
+                        <circle cx="66" cy="29" r="4.5"/>
+                    </g>
+                </svg>`,
+            3: `<svg viewBox="0 0 100 100" class="w-12 h-12 mx-auto drop-shadow-sm">
+                    <!-- Background Perisai Putih -->
+                    <path d="M50 5 L90 25 L90 65 L50 95 L10 65 L10 25 Z" fill="#ffffff" stroke="#1e293b" stroke-width="3"/>
+                    <!-- Batang Pohon Beringin Kokoh berwarna cokelat dengan akar gantung -->
+                    <path d="M46 72 L54 72 L54 53 L62 48 L50 38 L38 48 L46 53 Z" fill="#78350f" />
+                    <!-- Daun Lebat Beringin berwarna hijau subur melambangkan peneduh -->
+                    <path d="M50 18 C33 18 28 33 33 43 C23 43 23 58 38 58 C40 58 43 56 46 53 C50 56 53 58 58 58 C73 58 73 43 63 43 C68 33 63 18 50 18 Z" fill="#15803d" />
+                    <!-- Garis Halus Akar Gantung Kuning Emas -->
+                    <line x1="42" y1="46" x2="42" y2="62" stroke="#ca8a04" stroke-width="2"/>
+                    <line x1="58" y1="46" x2="58" y2="62" stroke="#ca8a04" stroke-width="2"/>
+                    <line x1="50" y1="40" x2="50" y2="68" stroke="#ca8a04" stroke-width="2"/>
+                </svg>`,
+            4: `<svg viewBox="0 0 100 100" class="w-12 h-12 mx-auto drop-shadow-sm">
+                    <!-- Background Perisai Merah -->
+                    <path d="M50 5 L90 25 L90 65 L50 95 L10 65 L10 25 Z" fill="#dc2626" stroke="#1e293b" stroke-width="3"/>
+                    <!-- Tanduk Banteng Melengkung Gagah Perkasa -->
+                    <path d="M30 35 C20 18 40 22 45 40" fill="none" stroke="#1e293b" stroke-width="8" stroke-linecap="round"/>
+                    <path d="M70 35 C80 18 60 22 55 40" fill="none" stroke="#1e293b" stroke-width="8" stroke-linecap="round"/>
+                    <!-- Telinga Banteng Kiri Kanan -->
+                    <path d="M23 45 C13 45 23 55 33 50" fill="#1e293b" />
+                    <path d="M77 45 C87 45 77 55 67 50" fill="#1e293b" />
+                    <!-- Kepala & Moncong Banteng Berotot Hitam -->
+                    <path d="M33 40 L67 40 L62 66 C60 73 40 73 38 66 Z" fill="#1e293b"/>
+                    <ellipse cx="50" cy="63" rx="10" ry="6" fill="#94a3b8" />
+                    <circle cx="45" cy="63" r="2" fill="#1e293b" />
+                    <circle cx="55" cy="63" r="2" fill="#1e293b" />
+                </svg>`,
+            5: `<svg viewBox="0 0 100 100" class="w-12 h-12 mx-auto drop-shadow-sm">
+                    <!-- Background Perisai Putih -->
+                    <path d="M50 5 L90 25 L90 65 L50 95 L10 65 L10 25 Z" fill="#ffffff" stroke="#1e293b" stroke-width="3"/>
+                    <!-- Tangkai & Butir Padi Emas (Kiri) -->
+                    <path d="M35 75 Q30 52 42 28" fill="none" stroke="#eab308" stroke-width="3"/>
+                    <circle cx="35" cy="70" r="3.5" fill="#eab308"/>
+                    <circle cx="33" cy="61" r="3.5" fill="#eab308"/>
+                    <circle cx="32" cy="52" r="3.5" fill="#eab308"/>
+                    <circle cx="33" cy="43" r="3.5" fill="#eab308"/>
+                    <circle cx="36" cy="34" r="3.5" fill="#eab308"/>
+                    <circle cx="40" cy="28" r="3.5" fill="#eab308"/>
+                    <!-- Kapas Putih Tangkai Hijau (Kanan) -->
+                    <path d="M65 75 Q70 52 58 28" fill="none" stroke="#16a34a" stroke-width="3"/>
+                    <circle cx="65" cy="68" r="5" fill="#f8fafc" stroke="#16a34a" stroke-width="2"/>
+                    <circle cx="67" cy="56" r="5" fill="#f8fafc" stroke="#16a34a" stroke-width="2"/>
+                    <circle cx="64" cy="44" r="5" fill="#f8fafc" stroke="#16a34a" stroke-width="2"/>
+                    <circle cx="59" cy="32" r="5" fill="#f8fafc" stroke="#16a34a" stroke-width="2"/>
+                </svg>`
+        };
+
+        // SOUND EFFECTS SYNTH ENGINE (8-Bit Retro Sound Effects without external asset URLs)
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+
+        function playSound(type) {
+            if (gameState.hasMute) return;
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+
+            if (type === 'success') {
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(523.25, audioCtx.currentTime); // C5
+                osc.frequency.setValueAtTime(659.25, audioCtx.currentTime + 0.1); // E5
+                osc.frequency.setValueAtTime(783.99, audioCtx.currentTime + 0.2); // G5
+                gain.gain.setValueAtTime(0.1, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.35);
+                osc.start(audioCtx.currentTime);
+                osc.stop(audioCtx.currentTime + 0.35);
+            } else if (type === 'fail') {
+                osc.type = 'sawtooth';
+                osc.frequency.setValueAtTime(220, audioCtx.currentTime); // A3
+                osc.frequency.setValueAtTime(140, audioCtx.currentTime + 0.15); 
+                gain.gain.setValueAtTime(0.1, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.3);
+                osc.start(audioCtx.currentTime);
+                osc.stop(audioCtx.currentTime + 0.3);
+            } else if (type === 'levelUp') {
+                osc.type = 'sine';
+                const now = audioCtx.currentTime;
+                osc.frequency.setValueAtTime(523.25, now); // C5
+                osc.frequency.setValueAtTime(659.25, now + 0.1); 
+                osc.frequency.setValueAtTime(783.99, now + 0.2); 
+                osc.frequency.setValueAtTime(1046.50, now + 0.3); // C6
+                gain.gain.setValueAtTime(0.15, now);
+                gain.gain.exponentialRampToValueAtTime(0.01, now + 0.6);
+                osc.start(now);
+                osc.stop(now + 0.6);
+            } else if (type === 'click') {
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(440, audioCtx.currentTime);
+                gain.gain.setValueAtTime(0.1, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.08);
+                osc.start(audioCtx.currentTime);
+                osc.stop(audioCtx.currentTime + 0.08);
+            }
+        }
+
+        function toggleAudio() {
+            gameState.hasMute = !gameState.hasMute;
+            const btn = document.getElementById('soundBtn');
+            if (gameState.hasMute) {
+                btn.innerHTML = '<i class="fa-solid fa-volume-xmark"></i>';
+                btn.className = "bg-rose-100 hover:bg-rose-200 text-rose-800 w-10 h-10 rounded-xl flex items-center justify-center transition-all border-2 border-rose-300";
+            } else {
+                btn.innerHTML = '<i class="fa-solid fa-volume-high"></i>';
+                btn.className = "bg-sky-100 hover:bg-sky-200 text-sky-800 w-10 h-10 rounded-xl flex items-center justify-center transition-all border-2 border-sky-300";
+                playSound('click');
+            }
+        }
+
+        function showToast(message, type = 'info') {
+            const toast = document.getElementById('gameToast');
+            const toastText = document.getElementById('toastText');
+            toastText.textContent = message;
+            
+            if (type === 'success') {
+                toast.className = "fixed top-5 left-1/2 -translate-x-1/2 z-50 transform translate-y-0 opacity-100 transition-all duration-500 max-w-sm w-[90%] bg-white border-4 border-emerald-400 rounded-3xl p-4 shadow-2xl flex items-center gap-3";
+                playSound('success');
+            } else if (type === 'error') {
+                toast.className = "fixed top-5 left-1/2 -translate-x-1/2 z-50 transform translate-y-0 opacity-100 transition-all duration-500 max-w-sm w-[90%] bg-white border-4 border-rose-400 rounded-3xl p-4 shadow-2xl flex items-center gap-3";
+                playSound('fail');
+            } else {
+                toast.className = "fixed top-5 left-1/2 -translate-x-1/2 z-50 transform translate-y-0 opacity-100 transition-all duration-500 max-w-sm w-[90%] bg-white border-4 border-amber-400 rounded-3xl p-4 shadow-2xl flex items-center gap-3";
+                playSound('click');
+            }
+
+            setTimeout(() => {
+                toast.classList.add('-translate-y-20', 'opacity-0');
+            }, 3000);
+        }
+
+        // ==================== ONBOARDING SYSTEM (STAGE 0) ====================
+        function previewKidPhoto(input) {
+            const file = input.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    gameState.playerPhoto = e.target.result;
+                    document.getElementById('avatarPreview').src = e.target.result;
+                    document.getElementById('avatarPreview').classList.remove('hidden');
+                    document.getElementById('avatarPlaceholder').classList.add('hidden');
+                    showToast("Wah, foto profilmu keren sekali! 📸", "success");
+                }
+                reader.readAsDataURL(file);
+            }
+        }
+
+        // Dynamic Growth Rendering Function based on Completed Levels
+        function renderMascotsByGrowth() {
+            let activeMascot = mascots.egg;
+            let growthName = "Tahap 1: Telur Garuda 🥚";
+
+            // Determine evolution stage
+            if (gameState.levelCompleted.level1 && !gameState.levelCompleted.level2) {
+                activeMascot = mascots.baby;
+                growthName = "Tahap 2: Bayi Garuda 🐥";
+            } else if (gameState.levelCompleted.level2 && !gameState.levelCompleted.level3) {
+                activeMascot = mascots.teen;
+                growthName = "Tahap 3: Garuda Remaja 🦅";
+            } else if (gameState.levelCompleted.level3) {
+                activeMascot = mascots.hero;
+                growthName = "Tahap 4: Garuda Pahlawan 👑";
+            }
+
+            // Update DOMs
+            document.getElementById('lobbyMascotMini').innerHTML = activeMascot;
+            document.getElementById('lobbyGrowthText').textContent = growthName;
+            
+            // Welcome section always gets the egg/baby initially
+            const welcomeMascot = document.getElementById('welcomeMascotContainer');
+            if (welcomeMascot) welcomeMascot.innerHTML = mascots.egg;
+
+            // In-level mascots
+            const m1 = document.getElementById('m1MascotContainer');
+            if (m1) m1.innerHTML = activeMascot;
+            const m2 = document.getElementById('m2MascotContainer');
+            if (m2) m2.innerHTML = activeMascot;
+            const m4 = document.getElementById('m4MascotContainer');
+            if (m4) m4.innerHTML = activeMascot;
+
+            // Certificate mascosts gets the most evolved one at the end
+            const certMascot = document.getElementById('certMascotEvolution');
+            if (certMascot) certMascot.innerHTML = activeMascot;
+        }
+
+        function injectGarudaPancasilaVectors() {
+            const containers = [
+                'logoGarudaPancasilaWelcome',
+                'logoGarudaPancasilaLib',
+                'logoGarudaPancasilaLitHeader',
+                'logoGarudaPancasilaSlogan',
+                'logoGarudaPancasilaOfficial',
+                'logoGarudaPancasilaCertificate'
+            ];
+            containers.forEach(id => {
+                const element = document.getElementById(id);
+                if (element) {
+                    element.innerHTML = vectorGarudaPancasila;
+                }
+            });
+        }
+
+        function submitName() {
+            const nameInput = document.getElementById('playerName');
+            const classSelect = document.getElementById('playerClass');
+            const schoolInput = document.getElementById('playerSchool');
+
+            const name = nameInput.value.trim();
+            const pClass = classSelect.value;
+            const school = schoolInput.value.trim();
+
+            if (!name || !pClass || !school) {
+                showToast("Yuk, lengkapi semua biodatamu dulu agar Garu tahu kamu sekolah di mana! 📝", "error");
+                return;
+            }
+
+            gameState.playerName = name;
+            gameState.playerClass = pClass;
+            gameState.playerSchool = school;
+            
+            // Sync UI text elements
+            document.getElementById('lobbyPlayerName').textContent = name;
+            document.getElementById('lobbySchoolLabel').textContent = school;
+            document.getElementById('lobbyClassLabel').textContent = pClass;
+            document.getElementById('certNameText').textContent = name;
+            document.getElementById('certSchoolText').textContent = `${school} • ${pClass}`;
+
+            // Sync Avatars
+            if (gameState.playerPhoto) {
+                const lobbyAvatarBox = document.getElementById('lobbyAvatarBox');
+                lobbyAvatarBox.innerHTML = `<img src="${gameState.playerPhoto}" class="w-full h-full object-cover">`;
+                document.getElementById('certAvatarImg').src = gameState.playerPhoto;
+                document.getElementById('certAvatarImg').classList.remove('hidden');
+                document.getElementById('certAvatarPlaceholder').classList.add('hidden');
+            }
+
+            document.getElementById('stage-welcome').classList.add('hidden');
+            document.getElementById('stage-lobby').classList.remove('hidden');
+
+            playSound('levelUp');
+            confetti({
+                particleCount: 80,
+                spread: 60,
+                origin: { y: 0.8 }
+            });
+
+            showToast(`Petualangan dimulai, ${name}! Buka Misi Ke-1! 🗺️`, "success");
+            
+            buildLevel1SilaSelectors();
+            renderMascotsByGrowth();
+            updateLobbyUI();
+        }
+
+        // Reset game states
+        function resetGame() {
+            gameState.playerName = "";
+            gameState.playerClass = "";
+            gameState.playerSchool = "";
+            gameState.playerPhoto = "";
+            gameState.score = 0;
+            gameState.levelUnlocked = { level1: true, level2: false, level3: false, level4: false, level5: false };
+            gameState.levelCompleted = { level1: false, level2: false, level3: false, level4: false };
+            gameState.readSila = { sila1: false, sila2: false, sila3: false, sila4: false, sila5: false };
+            gameState.matchedCount = 0;
+            gameState.quizCorrectAnswers = { sila1: false, sila2: false, sila3: false, sila4: false, sila5: false };
+            currentQuestionIndexSD = 0;
+
+            document.getElementById('playerName').value = "";
+            document.getElementById('playerClass').value = "";
+            document.getElementById('playerSchool').value = "";
+            document.getElementById('avatarPreview').classList.add('hidden');
+            document.getElementById('avatarPlaceholder').classList.remove('hidden');
+            document.getElementById('completeLvl1Btn').disabled = true;
+            document.getElementById('completeLvl1Btn').className = "bg-slate-300 text-slate-500 font-extrabold text-xs px-6 py-3.5 rounded-2xl cursor-not-allowed transition-all";
+
+            document.getElementById('stage-welcome').classList.remove('hidden');
+            document.getElementById('stage-lobby').classList.add('hidden');
+            document.getElementById('level-1').classList.add('hidden');
+            document.getElementById('level-2').classList.add('hidden');
+            document.getElementById('level-3').classList.add('hidden');
+            document.getElementById('level-4').classList.add('hidden');
+            document.getElementById('stage-literasi').classList.add('hidden');
+            document.getElementById('stage-evaluation').classList.add('hidden');
+            document.getElementById('stage-certificate').classList.add('hidden');
+            
+            renderMascotsByGrowth();
+        }
+
+        // ==================== LOBBY MAP SYSTEM ====================
+        function updateLobbyUI() {
+            document.getElementById('starCounter').innerHTML = `<i class="fa-solid fa-star"></i> ${gameState.score} Bintang`;
+            renderMascotsByGrowth();
+
+            // LEVEL 1: Always unlocked
+            const b1 = document.getElementById('badge-level1');
+            if (gameState.levelCompleted.level1) {
+                b1.textContent = "Selesai ✨";
+                b1.className = "bg-emerald-100 text-emerald-800 text-[9px] font-extrabold px-3 py-1 rounded-full uppercase tracking-wider block border border-emerald-200";
+            } else {
+                b1.textContent = "Buka Misi";
+                b1.className = "bg-sky-500 text-white text-[9px] font-extrabold px-3 py-1 rounded-full uppercase tracking-wider block border border-sky-300";
+            }
+
+            // LEVEL 2
+            const c2 = document.getElementById('card-level2');
+            const i2 = document.getElementById('icon-level2');
+            const t2 = document.getElementById('title-level2');
+            const d2 = document.getElementById('desc-level2');
+            const b2 = document.getElementById('badge-level2');
+
+            if (gameState.levelUnlocked.level2) {
+                c2.className = "cursor-pointer group bg-gradient-to-b from-emerald-50 to-emerald-100 border-4 border-emerald-300 hover:border-emerald-400 rounded-3xl p-4 text-center space-y-3 shadow-md hover:shadow-xl transition-all transform hover:-translate-y-1";
+                i2.className = "w-14 h-14 bg-emerald-500 text-white rounded-2xl flex items-center justify-center text-2xl mx-auto shadow-md border-2 border-white transition-transform group-hover:scale-110";
+                t2.className = "title-font text-sm text-emerald-800";
+                d2.className = "text-[9px] text-slate-500 leading-normal font-semibold";
+                
+                if (gameState.levelCompleted.level2) {
+                    b2.textContent = "Selesai ✨";
+                    b2.className = "bg-emerald-100 text-emerald-800 text-[9px] font-extrabold px-3 py-1 rounded-full uppercase tracking-wider block border border-emerald-200";
+                } else {
+                    b2.textContent = "Mainkan";
+                    b2.className = "bg-emerald-500 text-white text-[9px] font-extrabold px-3 py-1 rounded-full uppercase tracking-wider block border border-emerald-300";
+                }
+            }
+
+            // LEVEL 3
+            const c3 = document.getElementById('card-level3');
+            const i3 = document.getElementById('icon-level3');
+            const t3 = document.getElementById('title-level3');
+            const d3 = document.getElementById('desc-level3');
+            const b3 = document.getElementById('badge-level3');
+
+            if (gameState.levelUnlocked.level3) {
+                c3.className = "cursor-pointer group bg-gradient-to-b from-rose-50 to-rose-100 border-4 border-rose-300 hover:border-rose-400 rounded-3xl p-4 text-center space-y-3 shadow-md hover:shadow-xl transition-all transform hover:-translate-y-1";
+                i3.className = "w-14 h-14 bg-rose-500 text-white rounded-2xl flex items-center justify-center text-2xl mx-auto shadow-md border-2 border-white transition-transform group-hover:scale-110";
+                t3.className = "title-font text-sm text-rose-800";
+                d3.className = "text-[9px] text-slate-500 leading-normal font-semibold";
+
+                if (gameState.levelCompleted.level3) {
+                    b3.textContent = "Selesai ✨";
+                    b3.className = "bg-emerald-100 text-emerald-800 text-[9px] font-extrabold px-3 py-1 rounded-full uppercase tracking-wider block border border-emerald-200";
+                } else {
+                    b3.textContent = "Mulai Kuis";
+                    b3.className = "bg-rose-500 text-white text-[9px] font-extrabold px-3 py-1 rounded-full uppercase tracking-wider block border border-rose-300";
+                }
+            }
+
+            // BONUS LEVEL 4 (Sorting Game)
+            const c4 = document.getElementById('card-level4');
+            const i4 = document.getElementById('icon-level4');
+            const t4 = document.getElementById('title-level4');
+            const d4 = document.getElementById('desc-level4');
+            const b4 = document.getElementById('badge-level4');
+
+            if (gameState.levelUnlocked.level5) {
+                c4.className = "cursor-pointer group bg-gradient-to-b from-amber-50 to-amber-100 border-4 border-amber-300 hover:border-amber-400 rounded-3xl p-4 text-center space-y-3 shadow-md hover:shadow-xl transition-all transform hover:-translate-y-1";
+                i4.className = "w-14 h-14 bg-amber-500 text-white rounded-2xl flex items-center justify-center text-2xl mx-auto shadow-md border-2 border-white transition-transform group-hover:scale-110";
+                t4.className = "title-font text-sm text-amber-800";
+                d4.className = "text-[9px] text-slate-500 leading-normal font-semibold";
+
+                if (gameState.levelCompleted.level4) {
+                    b4.textContent = "Selesai ✨";
+                    b4.className = "bg-emerald-100 text-emerald-800 text-[9px] font-extrabold px-3 py-1 rounded-full uppercase tracking-wider block border border-emerald-200";
+                } else {
+                    b4.textContent = "Buka Game";
+                    b4.className = "bg-amber-500 text-white text-[9px] font-extrabold px-3 py-1 rounded-full uppercase tracking-wider block border border-amber-300";
+                }
+            }
+
+            // Certificate Bonus Open Check (Only core 3 levels required)
+            if (gameState.levelCompleted.level1 && gameState.levelCompleted.level2 && gameState.levelCompleted.level3) {
+                document.getElementById('certificateBonusArea').classList.remove('hidden');
+                gameState.levelUnlocked.level4 = true;
+                gameState.levelUnlocked.level5 = true; 
+            }
+        }
+
+        function enterStage(stageName) {
+            playSound('click');
+            document.getElementById('stage-lobby').classList.add('hidden');
+            if (stageName === 'literasi') {
+                document.getElementById('stage-literasi').classList.remove('hidden');
+                toggleLiterasiTab('pengertian');
+            }
+        }
+
+        function enterLevel(lvlNum) {
+            playSound('click');
+            if (lvlNum === 1) {
+                document.getElementById('stage-lobby').classList.add('hidden');
+                document.getElementById('level-1').classList.remove('hidden');
+                renderMascotsByGrowth();
+            } else if (lvlNum === 2) {
+                if (!gameState.levelUnlocked.level2) {
+                    showToast("Ups, selesaikan dulu Misi Ke-1 (Buku Pintar) ya! 📖", "error");
+                    return;
+                }
+                document.getElementById('stage-lobby').classList.add('hidden');
+                document.getElementById('level-2').classList.remove('hidden');
+                renderMascotsByGrowth();
+                initializeMatchingGame();
+            } else if (lvlNum === 3) {
+                if (!gameState.levelUnlocked.level3) {
+                    showToast("Eits, selesaikan dulu Misi Ke-2 (Cocokkan Lambang) ya! 🧩", "error");
+                    return;
+                }
+                document.getElementById('stage-lobby').classList.add('hidden');
+                document.getElementById('level-3').classList.remove('hidden');
+                initializeQuizGameSD();
+            } else if (lvlNum === 4) {
+                if (!gameState.levelUnlocked.level4) return;
+                document.getElementById('stage-lobby').classList.add('hidden');
+                document.getElementById('stage-certificate').classList.remove('hidden');
+                renderMascotsByGrowth();
+            } else if (lvlNum === 5) {
+                if (!gameState.levelUnlocked.level5) {
+                    showToast("Ayo selesaikan dulu petualangan 3 misi inti Pancasila! 🗺️", "error");
+                    return;
+                }
+                document.getElementById('stage-lobby').classList.add('hidden');
+                document.getElementById('level-4').classList.remove('hidden');
+                renderMascotsByGrowth();
+                initializeSortingGame();
+            }
+        }
+
+        function backToLobby() {
+            playSound('click');
+            document.getElementById('level-1').classList.add('hidden');
+            document.getElementById('level-2').classList.add('hidden');
+            document.getElementById('level-3').classList.add('hidden');
+            document.getElementById('level-4').classList.add('hidden');
+            document.getElementById('stage-literasi').classList.add('hidden');
+            document.getElementById('stage-evaluation').classList.add('hidden');
+            document.getElementById('stage-certificate').classList.add('hidden');
+            document.getElementById('stage-lobby').classList.remove('hidden');
+            updateLobbyUI();
+        }
+
+        // ==================== LITERASI: PUSTAKA PINTAR PKN SD ====================
+        function toggleLiterasiTab(tabName) {
+            playSound('click');
+            
+            // Hide all literacy blocks
+            const blocks = document.querySelectorAll('.lit-content');
+            blocks.forEach(b => b.classList.add('hidden'));
+
+            // Deactivate all buttons
+            const buttons = [document.getElementById('tab-pengertian'), document.getElementById('tab-sejarah'), document.getElementById('tab-makna')];
+            buttons.forEach(btn => {
+                btn.className = "px-4 py-2 bg-slate-100 text-slate-600 font-bold text-xs rounded-xl transition-all";
+            });
+
+            // Activate chosen one
+            document.getElementById(`lit-${tabName}`).classList.remove('hidden');
+            document.getElementById(`tab-${tabName}`).className = "px-4 py-2 bg-indigo-500 text-white font-bold text-xs rounded-xl shadow-md transition-all";
+        }
+
+
+        // ==================== LEVEL 1: BOOK LEARNING SYSTEM ====================
+        const silasDataset = {
+            1: {
+                bunyi: "Ketuhanan Yang Maha Esa",
+                lambang: "⭐ Bintang Emas",
+                makna: "Bintang emas bersudut lima melambangkan cahaya rohani bagi umat manusia. Cahaya ini terpancar dari Tuhan Yang Maha Esa.",
+                contoh: "Selalu berdoa sebelum makan, rajin beribadah dengan taat, menghormati teman yang agamanya berbeda, dan menyayangi sesama makhluk ciptaan Tuhan."
+            },
+            2: {
+                bunyi: "Kemanusiaan yang Adil dan Beradab",
+                lambang: "🔗 Rantai Baja",
+                makna: "Mata rantai berbentuk segi empat dan lingkaran melambangkan hubungan erat antar manusia yang saling membantu tanpa membeda-bedakan.",
+                contoh: "Membantu adik belajar dengan sabar, menolong teman yang terjatuh, berbicara sopan kepada guru dan orang tua, serta bersikap adil saat bermain."
+            },
+            3: {
+                bunyi: "Persatuan Indonesia",
+                lambang: "🌳 Pohon Beringin",
+                makna: "Pohon Beringin besar berdaun rindang melambangkan tempat berteduh dan persatuan seluruh bangsa Indonesia yang majemuk.",
+                contoh: "Mau bekerja sama dalam piket kelas, cinta tanah air, tidak memilih-milih teman bermain, dan melestarikan budaya bangsa seperti menari tradisional."
+            },
+            4: {
+                bunyi: "Kerakyatan yang Dipimpin oleh Hikmat Kebijaksanaan dalam Permusyawaratan/Perwakilan",
+                lambang: "🐂 Kepala Banteng",
+                makna: "Banteng dikenal sebagai hewan sosial yang suka berkumpul. Melambangkan musyawarah mufakat demi kesejahteraan bersama.",
+                contoh: "Memilih ketua kelas dengan damai, berdiskusi kelompok di kelas dengan sopan, tidak memaksakan kehendak sendiri, dan berlapang dada menerima hasil kesepakatan."
+            },
+            5: {
+                bunyi: "Keadilan Sosial bagi Seluruh Rakyat Indonesia",
+                lambang: "🌾 Padi dan Kapas",
+                makna: "Padi dan kapas adalah lambang sandang (pakaian) dan pangan (makanan). Melambangkan kemakmuran dan kesejahteraan bersama.",
+                contoh: "Selalu antre giliran dengan tertib, tidak boros (rajin menabung), menghargai karya atau lukisan teman kelas, serta mau berbagi mainan secara adil."
+            }
+        };
+
+        function buildLevel1SilaSelectors() {
+            const container = document.getElementById('silaSelectorsContainer');
+            container.innerHTML = "";
+            for (let i = 1; i <= 5; i++) {
+                const btn = document.createElement('button');
+                btn.className = `sila-btn bg-slate-50 border-4 border-slate-200 rounded-3xl p-3 text-center hover:shadow-lg transition-all transform hover:-translate-y-1 outline-none`;
+                btn.onclick = () => showSilaDetail(i);
+                btn.innerHTML = `
+                    <div class="mb-2">
+                        ${svgEmblems[i]}
+                    </div>
+                    <span class="text-xs font-extrabold text-slate-800 block leading-tight">Sila Ke-${i}</span>
+                `;
+                container.appendChild(btn);
+            }
+        }
+
+        function showSilaDetail(silaNum) {
+            playSound('click');
+            const data = silasDataset[silaNum];
+            gameState.readSila[`sila${silaNum}`] = true;
+
+            const box = document.getElementById('silaDetailBox');
+            box.className = "bg-white border-4 border-amber-300 rounded-3xl p-6 space-y-4 animate-fadeIn text-left shadow-md";
+            
+            box.innerHTML = `
+                <div class="flex justify-between items-center bg-amber-50 p-3 rounded-2xl border border-amber-200">
+                    <span class="font-extrabold text-sm text-amber-800">SILA KE-${silaNum}</span>
+                    <span class="bg-amber-400 text-white text-[10px] font-extrabold px-3 py-1 rounded-full uppercase">${data.lambang}</span>
+                </div>
+                <div class="space-y-3">
+                    <div class="flex justify-center py-2 bg-slate-50 rounded-xl">
+                        ${svgEmblems[silaNum]}
+                    </div>
+                    <div>
+                        <h4 class="text-[9px] font-extrabold text-slate-400 uppercase tracking-widest">Bunyi Sila:</h4>
+                        <p class="title-font text-base text-slate-800 leading-snug">"${data.bunyi}"</p>
+                    </div>
+                    <div>
+                        <h4 class="text-[9px] font-extrabold text-slate-400 uppercase tracking-widest">Arti Lambang:</h4>
+                        <p class="text-xs text-slate-600 leading-relaxed font-semibold">${data.makna}</p>
+                    </div>
+                    <div class="bg-emerald-50 border-2 border-dashed border-emerald-200 p-3 rounded-xl">
+                        <h4 class="text-[9px] font-extrabold text-emerald-800 uppercase tracking-wider"><i class="fa-solid fa-face-laugh-beam"></i> Contoh Sikap Baik Sehari-hari:</h4>
+                        <p class="text-xs text-emerald-700 leading-relaxed font-bold mt-1">${data.contoh}</p>
+                    </div>
+                </div>
+            `;
+
+            // Style updated active button card
+            const btns = document.querySelectorAll('.sila-btn');
+            btns.forEach((btn, idx) => {
+                if (idx + 1 === silaNum) {
+                    btn.className = "sila-btn bg-amber-100 border-4 border-amber-400 rounded-3xl p-3 text-center shadow-lg transition-all transform -translate-y-1 outline-none ring-4 ring-amber-300";
+                } else {
+                    btn.className = "sila-btn bg-slate-50 border-4 border-slate-200 rounded-3xl p-3 text-center hover:shadow-lg transition-all transform hover:-translate-y-1 outline-none";
+                }
+            });
+
+            // Check if all sila are read
+            if (gameState.readSila.sila1 && gameState.readSila.sila2 && gameState.readSila.sila3 && gameState.readSila.sila4 && gameState.readSila.sila5) {
+                const finishBtn = document.getElementById('completeLvl1Btn');
+                finishBtn.disabled = false;
+                finishBtn.className = "bg-emerald-500 hover:bg-emerald-600 text-white font-extrabold text-xs px-6 py-3.5 rounded-2xl shadow-md border-b-4 border-emerald-700 active:border-b-0 active:translate-y-1 cursor-pointer transition-all";
+            }
+        }
+
+        function completeLevel1() {
+            if (gameState.levelCompleted.level1) {
+                backToLobby();
+                return;
+            }
+
+            gameState.levelCompleted.level1 = true;
+            gameState.levelUnlocked.level2 = true;
+            gameState.score += 10; 
+
+            playSound('levelUp');
+            confetti({
+                particleCount: 100,
+                spread: 70,
+                origin: { y: 0.8 }
+            });
+
+            showToast("Hore! Misi Ke-1 Berhasil Diselesaikan! Kamu dapat 10 Bintang! ⭐", "success");
+            backToLobby();
+        }
+
+        // ==================== LEVEL 2: MATCHING GAME SYSTEM (Fully Shuffled) ====================
+        const symbolCards = [
+            { id: 1, name: "⭐ Bintang Emas", sila: 1 },
+            { id: 2, name: "🔗 Rantai Baja", sila: 2 },
+            { id: 3, name: "🌳 Pohon Beringin", sila: 3 },
+            { id: 4, name: "🐂 Kepala Banteng", sila: 4 },
+            { id: 5, name: "🌾 Padi dan Kapas", sila: 5 }
+        ];
+
+        const silaCards = [
+            { id: 1, bunyi: "Ketuhanan Yang Maha Esa", label: "Sila Ke-1" },
+            { id: 2, bunyi: "Kemanusiaan yang Adil dan Beradab", label: "Sila Ke-2" },
+            { id: 3, bunyi: "Persatuan Indonesia", label: "Sila Ke-3" },
+            { id: 4, bunyi: "Kerakyatan yang Dipimpin oleh Hikmat Kebijaksanaan...", label: "Sila Ke-4" },
+            { id: 5, bunyi: "Keadilan Sosial bagi Seluruh Rakyat Indonesia", label: "Sila Ke-5" }
+        ];
+
+        function shuffle(array) {
+            let currentIndex = array.length, randomIndex;
+            while (currentIndex != 0) {
+                randomIndex = Math.floor(Math.random() * currentIndex);
+                currentIndex--;
+                [array[currentIndex], array[randomIndex]] = [array[randomIndex], array[currentIndex]];
+            }
+            return array;
+        }
+
+        let shuffledSymbols = [];
+        let shuffledSilas = [];
+        let matches = {}; 
+
+        function initializeMatchingGame() {
+            // SHUFFLE BOTH LEFT & RIGHT column to ensure zero numerical ordering!
+            shuffledSymbols = shuffle([...symbolCards]);
+            shuffledSilas = shuffle([...silaCards]);
+            matches = {};
+            gameState.matchedCount = 0;
+            gameState.matchingSelection.symbolIdx = null;
+            gameState.matchingSelection.silaIdx = null;
+
+            document.getElementById('matchProgressText').textContent = "Tercocok: 0 dari 5";
+            document.getElementById('completeLvl2Btn').disabled = true;
+            document.getElementById('completeLvl2Btn').className = "bg-slate-300 text-slate-500 font-extrabold text-xs px-6 py-3.5 rounded-2xl cursor-not-allowed transition-all";
+
+            renderMatchingSymbols();
+            renderMatchingSilas();
+        }
+
+        function renderMatchingSymbols() {
+            const container = document.getElementById('matchingSymbolsContainer');
+            container.innerHTML = "";
+
+            shuffledSymbols.forEach((sym) => {
+                const matched = matches[sym.id] !== undefined;
+                const active = gameState.matchingSelection.symbolIdx === sym.id;
+                
+                let btnClass = "w-full text-center p-3 rounded-2xl border-4 text-xs font-extrabold transition-all outline-none ";
+                if (matched) {
+                    btnClass += "bg-emerald-50 border-emerald-300 text-emerald-800 cursor-not-allowed opacity-60";
+                } else if (active) {
+                    btnClass += "bg-amber-100 border-amber-400 text-amber-950 scale-105 shadow-inner animate-pulse";
+                } else {
+                    btnClass += "bg-white border-slate-200 text-slate-700 hover:border-amber-300 hover:bg-slate-50";
+                }
+
+                const btn = document.createElement('button');
+                btn.className = btnClass;
+                btn.disabled = matched;
+                btn.onclick = () => selectSymbolMatch(sym.id);
+                btn.innerHTML = `
+                    <div class="py-1 bg-slate-50 rounded-xl border border-slate-200/50 mb-1 flex items-center justify-center">
+                        ${svgEmblems[sym.id]}
+                    </div>
+                    <span class="text-[9px] leading-none block mt-1">${sym.name}</span>
+                `;
+                container.appendChild(btn);
+            });
+        }
+
+        function renderMatchingSilas() {
+            const container = document.getElementById('matchingSilasContainer');
+            container.innerHTML = "";
+
+            shuffledSilas.forEach((sil) => {
+                const isMatchedToSomeone = Object.values(matches).includes(sil.id);
+                const active = gameState.matchingSelection.silaIdx === sil.id;
+
+                let boxClass = "w-full text-left p-3.5 border-4 rounded-2xl transition-all flex items-center gap-3 outline-none ";
+                if (isMatchedToSomeone) {
+                    boxClass += "bg-emerald-50 border-emerald-300 text-emerald-800 cursor-not-allowed opacity-80";
+                } else if (active) {
+                    boxClass += "bg-amber-100 border-amber-400 text-amber-950 scale-105";
+                } else {
+                    boxClass += "bg-white border-slate-200 text-slate-700 hover:border-amber-300 hover:bg-slate-50 cursor-pointer";
+                }
+
+                const div = document.createElement('div');
+                div.className = boxClass;
+                div.onclick = () => {
+                    if (!isMatchedToSomeone) selectSilaMatch(sil.id);
+                };
+                
+                div.innerHTML = `
+                    <span class="w-6 h-6 rounded-full ${isMatchedToSomeone ? 'bg-emerald-500 text-white' : 'bg-slate-100 text-slate-500'} flex items-center justify-center font-bold text-[10px] flex-shrink-0">
+                        ${isMatchedToSomeone ? '<i class="fa-solid fa-check"></i>' : '✔️'}
+                    </span>
+                    <div class="space-y-0.5">
+                        <span class="text-[9px] font-bold text-slate-400 block uppercase leading-none">${sil.label}</span>
+                        <p class="text-[11px] font-bold leading-snug">${sil.bunyi}</p>
+                    </div>
+                `;
+                container.appendChild(div);
+            });
+        }
+
+        function selectSymbolMatch(symId) {
+            playSound('click');
+            gameState.matchingSelection.symbolIdx = symId;
+            renderMatchingSymbols();
+            evaluateSelectionMatch();
+        }
+
+        function selectSilaMatch(silId) {
+            playSound('click');
+            gameState.matchingSelection.silaIdx = silId;
+            renderMatchingSilas();
+            evaluateSelectionMatch();
+        }
+
+        function evaluateSelectionMatch() {
+            const sId = gameState.matchingSelection.symbolIdx;
+            const lId = gameState.matchingSelection.silaIdx;
+
+            if (sId !== null && lId !== null) {
+                if (sId === lId) {
+                    matches[sId] = lId;
+                    gameState.matchedCount++;
+                    
+                    showToast("Bagus! Jawabanmu Benar! 💖", "success");
+                    
+                    gameState.matchingSelection.symbolIdx = null;
+                    gameState.matchingSelection.silaIdx = null;
+
+                    renderMatchingSymbols();
+                    renderMatchingSilas();
+
+                    document.getElementById('matchProgressText').textContent = `Tercocok: ${gameState.matchedCount} dari 5`;
+
+                    if (gameState.matchedCount === 5) {
+                        const nextBtn = document.getElementById('completeLvl2Btn');
+                        nextBtn.disabled = false;
+                        nextBtn.className = "bg-emerald-500 hover:bg-emerald-600 text-white font-extrabold text-xs px-6 py-3.5 rounded-2xl shadow-md border-b-4 border-emerald-700 active:border-b-0 active:translate-y-1 cursor-pointer transition-all";
+                    }
+                } else {
+                    showToast("Aduh, kurang tepat! Yuk coba pasangkan lagi lambang dengan sila lainnya! 🧐", "error");
+                    gameState.matchingSelection.silaIdx = null;
+                    renderMatchingSilas();
+                }
+            }
+        }
+
+        function checkAndCompleteLevel2() {
+            if (gameState.levelCompleted.level2) {
+                backToLobby();
+                return;
+            }
+
+            gameState.levelCompleted.level2 = true;
+            gameState.levelUnlocked.level3 = true;
+            gameState.score += 20; 
+
+            playSound('levelUp');
+            confetti({
+                particleCount: 120,
+                spread: 80,
+                origin: { y: 0.8 }
+            });
+
+            showToast("Hebat sekali! Misi Ke-2 Berhasil! Kamu dapat 20 Bintang tambahan! ⭐", "success");
+            backToLobby();
+        }
+
+
+        // ==================== LEVEL 3: SCENARIO QUIZ GAME (RANDOMIZED!) ====================
+        const quizQuestionsSD = [
+            {
+                sila: 1,
+                q: "Ahmad berdoa dengan khusyuk sebelum mulai sarapan pagi bersama keluarganya.",
+                icon: "fa-solid fa-hands-praying",
+                options: ["Sila Kesatu", "Sila Kedua", "Sila Ketiga", "Sila Keempat", "Sila Kelima"],
+                correct: 0,
+                explain: "Berdoa dan taat beribadah adalah wujud rasa syukur kepada Tuhan, yang merupakan contoh pengamalan Sila ke-1."
+            },
+            {
+                sila: 2,
+                q: "Made dengan ikhlas menolong Lani yang terjatuh lecet di lapangan sekolah.",
+                icon: "fa-solid fa-handshake-angle",
+                options: ["Sila Kesatu", "Sila Kedua", "Sila Ketiga", "Sila Keempat", "Sila Kelima"],
+                correct: 1,
+                explain: "Saling menolong antar sesama manusia tanpa membeda-bedakan adalah pengamalan utama Sila ke-2 (Kemanusiaan)."
+            },
+            {
+                sila: 3,
+                q: "Edo bersama teman-teman kelas piket menyapu kelas bersama secara gembira.",
+                icon: "fa-solid fa-broom",
+                options: ["Sila Kesatu", "Sila Kedua", "Sila Ketiga", "Sila Keempat", "Sila Kelima"],
+                correct: 2,
+                explain: "Bekerja sama, bersatu rukun, dan bergotong royong menjaga kebersihan adalah penerapan Sila ke-3 (Persatuan)."
+            },
+            {
+                sila: 4,
+                q: "Budi dan teman-temannya mengadakan musyawarah mufakat untuk memilih ketua kelompok belajar baru.",
+                icon: "fa-solid fa-comments",
+                options: ["Sila Kesatu", "Sila Kedua", "Sila Ketiga", "Sila Keempat", "Sila Kelima"],
+                correct: 3,
+                explain: "Musyawarah secara rukun dan mengambil keputusan mufakat bersama adalah penerapan Sila ke-4 Pancasila."
+            },
+            {
+                sila: 5,
+                q: "Siti dengan sabar antre giliran mengambil es krim dengan adil bersama teman-teman.",
+                icon: "fa-solid fa-people-arrows",
+                options: ["Sila Kesatu", "Sila Kedua", "Sila Ketiga", "Sila Keempat", "Sila Kelima"],
+                correct: 4,
+                explain: "Mengantre dengan disiplin, menghormati hak orang lain, dan bersikap adil adalah contoh Sila ke-5."
+            }
+        ];
+
+        let randomizedQuizQuestions = [];
+        let currentQuestionIndexSD = 0;
+        let selectedAnsIdx = null;
+        let level3StarsCollected = 0;
+
+        function initializeQuizGameSD() {
+            currentQuestionIndexSD = 0;
+            level3StarsCollected = 0;
+            selectedAnsIdx = null;
+            
+            let clonedQuestions = JSON.parse(JSON.stringify(quizQuestionsSD));
+            randomizedQuizQuestions = shuffle(clonedQuestions);
+            
+            loadQuizQuestionSD();
+        }
+
+        function loadQuizQuestionSD() {
+            selectedAnsIdx = null;
+            const qData = randomizedQuizQuestions[currentQuestionIndexSD];
+
+            document.getElementById('quizExplanationBox').classList.add('hidden');
+            document.getElementById('curQuestNum').textContent = currentQuestionIndexSD + 1;
+            document.getElementById('currentLevelStars').textContent = level3StarsCollected;
+            document.getElementById('quizProgBar').style.width = `${((currentQuestionIndexSD + 1) / randomizedQuizQuestions.length) * 100}%`;
+            document.getElementById('questionBoxText').textContent = `"${qData.q}"`;
+            document.getElementById('scenarioIcon').innerHTML = `<i class="${qData.icon}"></i>`;
+
+            const ansContainer = document.getElementById('quizAnswersContainer');
+            ansContainer.innerHTML = "";
+
+            const correctText = qData.options[qData.correct];
+            let optionsToRender = shuffle([...qData.options]);
+            
+            const optionMapSila = {
+                "Sila Kesatu": 1,
+                "Sila Kedua": 2,
+                "Sila Ketiga": 3,
+                "Sila Keempat": 4,
+                "Sila Kelima": 5
+            };
+
+            const answerColors = {
+                1: "bg-yellow-50 hover:bg-yellow-100 border-yellow-300",
+                2: "bg-red-50 hover:bg-red-100 border-red-300",
+                3: "bg-emerald-50 hover:bg-emerald-100 border-emerald-300",
+                4: "bg-amber-50 hover:bg-amber-100 border-amber-300",
+                5: "bg-sky-50 hover:bg-sky-100 border-sky-300"
+            };
+
+            optionsToRender.forEach((optText) => {
+                const silaNum = optionMapSila[optText];
+                const btn = document.createElement('button');
+                btn.className = `w-full text-center p-3 border-4 rounded-3xl transition-all transform hover:-translate-y-1 font-bold flex flex-col items-center justify-center outline-none ${answerColors[silaNum]}`;
+                
+                btn.onclick = () => selectQuizAnswerSD(optText, correctText, btn, silaNum);
+                btn.innerHTML = `
+                    <div class="mb-1">${svgEmblems[silaNum]}</div>
+                    <span class="text-[9px] sm:text-[10px] text-slate-800 leading-tight">${optText}</span>
+                `;
+                ansContainer.appendChild(btn);
+            });
+
+            const nextBtn = document.getElementById('nextQuizBtnSD');
+            nextBtn.disabled = true;
+            nextBtn.className = "bg-slate-300 text-slate-500 font-extrabold text-xs px-6 py-3.5 rounded-2xl cursor-not-allowed transition-all";
+            nextBtn.innerHTML = `Sila Lanjut <i class="fa-solid fa-arrow-right ml-1"></i>`;
+        }
+
+        function selectQuizAnswerSD(selectedText, correctText, clickedBtn, silaNum) {
+            if (selectedAnsIdx !== null) return; 
+            
+            const qData = randomizedQuizQuestions[currentQuestionIndexSD];
+            selectedAnsIdx = selectedText;
+
+            const ansContainer = document.getElementById('quizAnswersContainer');
+            const buttons = ansContainer.querySelectorAll('button');
+
+            buttons.forEach((btn) => {
+                const labelText = btn.querySelector('span').textContent;
+                if (labelText === correctText) {
+                    btn.className = "w-full text-center p-3 border-4 border-emerald-500 bg-emerald-50 rounded-3xl font-extrabold text-emerald-800 scale-105 shadow-md flex flex-col items-center justify-center";
+                } else if (labelText === selectedText) {
+                    btn.className = "w-full text-center p-3 border-4 border-rose-500 bg-rose-50 rounded-3xl font-extrabold text-rose-800 scale-95 flex flex-col items-center justify-center";
+                } else {
+                    btn.className = "w-full text-center p-3 border-4 border-slate-100 bg-slate-50 rounded-3xl text-slate-400 opacity-50 flex flex-col items-center justify-center";
+                }
+            });
+
+            if (selectedText === correctText) {
+                level3StarsCollected += 10;
+                gameState.quizCorrectAnswers[`sila${qData.sila}`] = true;
+                playSound('success');
+                confetti({
+                    particleCount: 50,
+                    spread: 40,
+                    origin: { y: 0.8 }
+                });
+            } else {
+                gameState.quizCorrectAnswers[`sila${qData.sila}`] = false;
+                playSound('fail');
+            }
+
+            document.getElementById('currentLevelStars').textContent = level3StarsCollected;
+
+            const expBox = document.getElementById('quizExplanationBox');
+            const expText = document.getElementById('explanationText');
+            expText.textContent = qData.explain;
+            expBox.classList.remove('hidden');
+
+            const nextBtn = document.getElementById('nextQuizBtnSD');
+            nextBtn.disabled = false;
+            nextBtn.className = "bg-rose-500 hover:bg-rose-600 text-white font-extrabold text-xs px-6 py-3.5 rounded-2xl shadow-md border-b-4 border-rose-700 active:border-b-0 active:translate-y-1 cursor-pointer transition-all";
+            
+            if (currentQuestionIndexSD === randomizedQuizQuestions.length - 1) {
+                nextBtn.innerHTML = `Selesaikan Kuis & Buka Misi 4 <i class="fa-solid fa-trophy ml-1"></i>`;
+            } else {
+                nextBtn.innerHTML = `Tanya Selanjutnya <i class="fa-solid fa-arrow-right ml-1"></i>`;
+            }
+        }
+
+        function goToNextQuestionSD() {
+            if (selectedAnsIdx === null) return;
+
+            if (currentQuestionIndexSD < randomizedQuizQuestions.length - 1) {
+                currentQuestionIndexSD++;
+                loadQuizQuestionSD();
+            } else {
+                completeLevel3();
+            }
+        }
+
+        function completeLevel3() {
+            gameState.levelCompleted.level3 = true;
+            gameState.levelUnlocked.level5 = true; 
+            gameState.score += level3StarsCollected;
+
+            playSound('levelUp');
+            confetti({
+                particleCount: 150,
+                spread: 90,
+                origin: { y: 0.8 }
+            });
+
+            showToast(`Luar biasa! Kamu menyelesaikan semua kuis Pancasila dan mengumpulkan ${level3StarsCollected} Bintang! 🏆`, "success");
+            
+            document.getElementById('level-3').classList.add('hidden');
+            document.getElementById('stage-lobby').classList.remove('hidden');
+            
+            updateLobbyUI();
+        }
+
+
+        // ==================== NEW GAME LEVEL 4: BEHAVIOR SORTING (10 SOAL) ====================
+        const sortingDatabase = [
+            { q: "Membantu nenek menyeberang jalan raya dengan sabar.", isGood: true },
+            { q: "Mengejek teman kelas yang mendapatkan nilai merah saat ujian.", isGood: false },
+            { q: "Merapikan mainan sendiri setelah selesai digunakan bermain.", isGood: true },
+            { q: "Berebut mainan hingga adik menangis tersedu-sedu.", isGood: false },
+            { q: "Membuang bungkusan plastik jajan di laci meja kelas.", isGood: false },
+            { q: "Mendengarkan dengan tertib saat Ibu Guru menjelaskan pelajaran.", isGood: true },
+            { q: "Menertawakan teman yang tidak sengaja terpeleset di kelas.", isGood: false },
+            { q: "Berbagi bekal kue secara adil dengan teman sebangku.", isGood: true },
+            { q: "Datang terlambat ke sekolah dengan sengaja tanpa alasan.", isGood: false },
+            { q: "Menghormati teman yang sedang berdoa menurut kepercayaannya.", isGood: true },
+            { q: "Menyontek lembar jawaban teman saat ulangan harian.", isGood: false },
+            { q: "Menyiram tanaman di sekolah agar tumbuh subur dan rindang.", isGood: true },
+            { q: "Mengambil pensil teman secara diam-diam tanpa izin.", isGood: false },
+            { q: "Ikut antre dengan sabar saat jajan di kantin sekolah.", isGood: true },
+            { q: "Membantu guru membawakan tumpukan buku pelajaran ke kantor.", isGood: true }
+        ];
+
+        let sortingQueue = [];
+        let curSortIdx = 0;
+        let sortLevelStars = 0;
+
+        function initializeSortingGame() {
+            // Pick 10 random questions out of 15 available in database
+            sortingQueue = shuffle([...sortingDatabase]).slice(0, 10); 
+            curSortIdx = 0;
+            sortLevelStars = 0;
+            loadSortingCard();
+        }
+
+        function loadSortingCard() {
+            const data = sortingQueue[curSortIdx];
+            document.getElementById('sortProgress').textContent = `${curSortIdx + 1} / 10`;
+            document.getElementById('sortCardText').textContent = `"${data.q}"`;
+        }
+
+        function submitSortAnswer(selectedGood) {
+            const data = sortingQueue[curSortIdx];
+            if (selectedGood === data.isGood) {
+                sortLevelStars += 10;
+                playSound('success');
+                showToast("Hebat! Klasifikasimu benar! 👍", "success");
+                confetti({
+                    particleCount: 30,
+                    spread: 30,
+                    origin: { y: 0.8 }
+                });
+            } else {
+                playSound('fail');
+                showToast("Oh no, jawabannya kurang tepat. Yuk teliti lagi! 👎", "error");
+            }
+
+            if (curSortIdx < sortingQueue.length - 1) {
+                curSortIdx++;
+                loadSortingCard();
+            } else {
+                completeSortingGame();
+            }
+        }
+
+        function completeSortingGame() {
+            gameState.levelCompleted.level4 = true;
+            gameState.score += sortLevelStars;
+
+            playSound('levelUp');
+            confetti({
+                particleCount: 150,
+                spread: 90,
+                origin: { y: 0.8 }
+            });
+
+            showToast(`Sempurna! Kamu telah memilah perilaku dan mengumpulkan ${sortLevelStars} Bintang! 🏆`, "success");
+            
+            document.getElementById('level-4').classList.add('hidden');
+            document.getElementById('stage-lobby').classList.remove('hidden');
+            
+            updateLobbyUI();
+        }
+
+
+        // ==================== SCORE EVALUATION & UNDERSTANDING ANALYSIS ====================
+        function enterScoreEvaluation() {
+            playSound('click');
+            document.getElementById('stage-lobby').classList.add('hidden');
+            document.getElementById('stage-evaluation').classList.remove('hidden');
+
+            document.getElementById('evalStudentName').textContent = gameState.playerName;
+            document.getElementById('evalStudentDetail').textContent = `${gameState.playerSchool} • ${gameState.playerClass}`;
+            document.getElementById('evalTotalScore').innerHTML = `<i class="fa-solid fa-star text-yellow-400 mr-1 animate-spin"></i>${gameState.score} Bintang`;
+
+            if (gameState.playerPhoto) {
+                document.getElementById('evalAvatar').src = gameState.playerPhoto;
+                document.getElementById('evalAvatar').classList.remove('hidden');
+                document.getElementById('evalPlaceholder').classList.add('hidden');
+            } else {
+                document.getElementById('evalAvatar').classList.add('hidden');
+                document.getElementById('evalPlaceholder').classList.remove('hidden');
+            }
+
+            // Render Sila by Sila Breakdown
+            const breakdownContainer = document.getElementById('understandingBreakdown');
+            breakdownContainer.innerHTML = "";
+
+            const customSilaTopics = [
+                { num: 1, title: "Sila Ke-1: Ketuhanan (Agama & Toleransi)" },
+                { num: 2, title: "Sila Ke-2: Kemanusiaan (Adil & Tolong-Menolong)" },
+                { num: 3, title: "Sila Ke-3: Persatuan (Rukun & Gotong Royong)" },
+                { num: 4, title: "Sila Ke-4: Kerakyatan (Musyawarah & Damai)" },
+                { num: 5, title: "Sila Ke-5: Keadilan (Disiplin & Berbagi)" }
+            ];
+
+            customSilaTopics.forEach((topic) => {
+                const isCorrect = gameState.quizCorrectAnswers[`sila${topic.num}`];
+                
+                let cardClass = "";
+                let badgeHTML = "";
+                let adviceHTML = "";
+
+                if (isCorrect) {
+                    cardClass = "bg-emerald-50 border-2 border-emerald-200 p-4 rounded-2xl flex items-start gap-3 animate-fadeIn";
+                    badgeHTML = '<span class="bg-emerald-500 text-white text-[9px] font-extrabold px-2 py-0.5 rounded-full"><i class="fa-solid fa-circle-check"></i> Sangat Paham</span>';
+                    adviceHTML = "Hebat! Kamu sudah memahami dan menerapkan nilai ini dengan sangat mulia di kehidupan sehari-hari.";
+                } else {
+                    cardClass = "bg-amber-50 border-2 border-amber-200 p-4 rounded-2xl flex items-start gap-3 animate-fadeIn";
+                    badgeHTML = '<span class="bg-amber-500 text-white text-[9px] font-extrabold px-2 py-0.5 rounded-full"><i class="fa-solid fa-circle-exclamation"></i> Perlu Belajar Lagi</span>';
+                    adviceHTML = "Ayo baca lagi Buku Pintar Misi 1 atau menu Pustaka Pintar untuk mengenal contoh perilaku terpuji sila ini ya!";
+                }
+
+                const div = document.createElement('div');
+                div.className = cardClass;
+                div.innerHTML = `
+                    <div class="flex-shrink-0 bg-white p-1 rounded-xl border border-slate-200">
+                        ${svgEmblems[topic.num]}
+                    </div>
+                    <div class="space-y-1 text-left flex-grow">
+                        <div class="flex justify-between items-center gap-2">
+                            <h5 class="font-extrabold text-xs text-slate-800">${topic.title}</h5>
+                            ${badgeHTML}
+                        </div>
+                        <p class="text-[10px] text-slate-500 leading-normal font-semibold">${adviceHTML}</p>
+                    </div>
+                `;
+                breakdownContainer.appendChild(div);
+            });
+        }
+
+
+        // ==================== INTERACTIVE GAME RATING ====================
+        let currentRating = 0;
+
+        function rateGame(stars) {
+            playSound('click');
+            currentRating = stars;
+            const container = document.getElementById('ratingStarsContainer');
+            const buttons = container.querySelectorAll('button');
+
+            buttons.forEach((btn, idx) => {
+                if (idx < stars) {
+                    btn.className = "text-2xl text-yellow-400 hover:scale-110 transition-transform animate-bounce";
+                } else {
+                    btn.className = "text-2xl text-slate-300 hover:scale-110 transition-transform";
+                }
+            });
+            showToast(`Kamu memilih memberikan rating ${stars} Bintang! Terima kasih! 🌟`, "success");
+        }
+
+        function submitFeedback() {
+            const fbInput = document.getElementById('gameFeedback');
+            const feedback = fbInput.value.trim();
+
+            if (currentRating === 0) {
+                showToast("Yuk, klik bintangnya dulu sebelum mengirim umpan balik! ⭐", "error");
+                return;
+            }
+
+            showToast("Ulasan berhargamu berhasil terkirim kepada Kakak UPI! Terima kasih ya! ❤️", "success");
+            fbInput.value = "";
+            currentRating = 0;
+            rateGame(0);
+        }
+
+
+        // ==================== STAGE 4: PDF EXPORT SYSTEM (html2pdf.js) ====================
+        function downloadCertificatePDF() {
+            showToast("Sedang menyiapkan Piagam Hebatmu, tunggu sebentar ya... 📄", "info");
+
+            const element = document.getElementById('printableCertificate');
+            
+            const opt = {
+                margin:       0.5,
+                filename:     `Piagam_Pahlawan_Pancasila_Cilik_${gameState.playerName}.pdf`,
+                image:        { type: 'jpeg', quality: 1.0 },
+                html2canvas:  { scale: 3, useCORS: true },
+                jsPDF:        { unit: 'in', format: 'letter', orientation: 'landscape' }
+            };
+
+            html2pdf().set(opt).from(element).save().then(() => {
+                showToast("Piagam Hebatmu berhasil disimpan! Tempel di dinding kamar ya! 🏆", "success");
+            });
+        }
+
+        // Initialize Onboarding Mascot & Official Vector Inline Graphics
+        window.onload = function() {
+            renderMascotsByGrowth();
+            injectGarudaPancasilaVectors();
+        }
+    </script>
+</body>
+</html>
